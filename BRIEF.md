@@ -179,3 +179,13 @@ Every resistor, small capacitor and IC drawn on a board must use the engine help
 - `I.ic(x, y, w, d, 'LM358', {z, pins, quad})`: black IC with leads and a pin-1 dot.
 - `I.cbox(x, y, z, w, d, h, '#hex')`: a box in a fixed real colour (PCB green `#1f6b3a`, solder mask, metal).
 The code printed on the part must match the value the lesson talks about. Keep the reference designator (R1, R45) as a silk label next to the part, not on it. Sample: samples/parts.html.
+
+## Lessons from wave 1 review (read before writing)
+- **Terminals must be readable.** Any command, prompt, log or error the teacher talks about goes in a flat (not isometric) dark terminal panel inside the scene, about 13–15px mono, typed in sync with `cue`. Text on a tilted isometric monitor is decoration only. b3-2, b3-7 and b3-13 show the pattern.
+- **Fill the terminal while the teacher talks.** A big empty terminal through a whole step wastes the scene.
+- **Nothing beyond the page.** Don't invent states, codes, menu entries or thresholds the page doesn't show (wave 1 invented obmcutil states and had to remove them). If an example needs a value the page lacks, use the page's example instead.
+- **Theory vs the book's number.** If your calculation gives a different number from the page's real case (96 s in theory vs "เกือบ 3 นาที" in the book), show both and label them: ทฤษฎี / ของจริงในเล่ม.
+- **Don't contradict yourself.** The `say` text, the side panel and the cards must agree (one lesson said "หลายพันเท่า" while its card showed 2^32).
+- **The caption (#cap) now sits below the scene,** so the full 1040×610 viewBox is yours.
+- **Browsers:** use only your own headless script, one browser at a time, and close it. Never drive or close the shared Playwright MCP browser; other agents are using it. Too many parallel browsers make the local server drop connections.
+- New lessons are not in `TDX_READY` yet; to open one in your test, add its id at runtime (e.g. route catalog.js and append `TDX_READY.push(id)`). Don't edit catalog.js.

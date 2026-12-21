@@ -61,7 +61,7 @@ button{cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--blue);color:var(--onb)}
 .stage{position:relative;overflow:hidden;background:var(--pan)}
 #scene{display:block;width:100%;height:auto;aspect-ratio:1040/610}
-.stage .cap{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--ink2);background:var(--pan);padding:2px 8px;border:1px solid var(--line2)}
+.stage .cap{display:block;margin:0;font-size:13px;color:var(--ink2);background:var(--soft);padding:6px 14px;border-top:1px solid var(--line2)}
 #scene text{font-family:var(--sans);fill:var(--ink)}
 #scene .gl{stroke:var(--grid);stroke-width:1}
 #scene .belt{fill:var(--belt);stroke:var(--line);stroke-width:1}
@@ -221,3 +221,4 @@ sup{font-size:.6em}
 @media(max-width:900px){.teach .tb{grid-template-columns:minmax(0,1fr)}.real{width:auto;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.real>b{grid-column:1/-1}}
 
 #scene{-webkit-user-select:none;user-select:none}
+.stage .cap:empty{display:none}
