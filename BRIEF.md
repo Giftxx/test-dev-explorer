@@ -26,6 +26,10 @@
 
 - **Facts come only from Gale's books.**
   - Book 1 page NN is `TestBench/handbook/summary/pNN_*.py`. It is Python that builds an A4 sheet; read the Thai text, tables and figure labels in it.
+  - Book 2 (`b2-NN`) page NN is `TestBench/handbook/summary2/pNN_*.py`.
+  - Book 3 / สรุป Linux (`b3-NN`) page NN is `TestBench/handbook/summary4/pNN_*.py`; the full Linux book `TestBench/handbook-linux/src/` is the deeper source for it.
+  - Book 4 / เครื่องมือทดสอบ (`b4-NN`) page NN is `TestBench/handbook/summary5/pNN_*.py`.
+  - Each folder also has a `BRIEF-vol*.md` that says what that book covers.
   - Where a page cites the main book (`../src/ch*.py`), you may read that to understand a point. Do not add facts that are not in the summary page.
 - **Celestica-specific claims:** only what the page says, worded the same way, for example "ประกาศงาน TD ของ Celestica มักระบุ".
   - General practice stays "โรงงานทั่วไปมักทำ" or "ถามพี่ที่หน้างาน".

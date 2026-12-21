@@ -14,7 +14,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const speed = () => +$('#spd').value;
 
 let L = null, run = 0, playing = false, want = null;
-const S = {mode: 'step', step: 0, done: [], book: +(localStorage.getItem('tdx:view') ?? -1)};
+const S = {mode: 'step', step: 0, done: [], book: -1};
 const store = {
   get: id => { try { return JSON.parse(localStorage.getItem('tdx:' + id) || '[]'); } catch (e) { return []; } },
   set: (id, v) => { try { localStorage.setItem('tdx:' + id, JSON.stringify(v)); } catch (e) {} }
@@ -189,7 +189,6 @@ function open(id) {
   const [b, n] = id.slice(1).split('-').map(Number);
   if (S.book >= 0) S.book = b - 1;
   S.step = 0; S.mode = 'step'; S.done = store.get(id);
-  $('#course').value = S.book;
   $('#where').textContent = S.book < 0 ? `บทที่ ${ORDER.indexOf(id) + 1} / ${ORDER.length} · ${stageOf(id).t}` : `กำลังเรียน · ${n} / ${BOOKS[S.book].l.length}`;
   document.body.classList.remove('navopen');
   $('#ltitle').textContent = L.title;
@@ -336,7 +335,7 @@ function renderSteps() {
 }
 function headHTML() {
   const [b, n] = L.id.slice(1).split('-').map(Number);
-  return `<div class="blk"><div class="eyb"><span>บทที่ ${ORDER.indexOf(L.id) + 1} ในเส้นทาง</span><span class="free">${esc(BOOKS[b - 1].s)}</span></div><h2>${esc(L.title)}</h2><p>${md(L.sub)}</p></div>`;
+  return `<div class="blk"><div class="eyb"><span>บทที่ ${ORDER.indexOf(L.id) + 1} ในเส้นทาง</span><span class="free">${esc(stageOf(L.id).t)}</span></div><h2>${esc(L.title)}</h2><p>${md(L.sub)}</p></div>`;
 }
 function renderSide() {
   if (S.mode === 'lab') { $('#side').innerHTML = headHTML() + '<div id="labside"></div>'; api.side(L.lab.side ? L.lab.side(api) : ''); return; }
@@ -400,9 +399,6 @@ function renderNav() {
 }
 
 /* ---------- events ---------- */
-$('#course').innerHTML = '<option value="-1">เส้นทางเรียน (เรียงให้แล้ว)</option>' + BOOKS.map((b, i) => `<option value="${i}">ตามเล่ม: ${esc(b.n)}</option>`).join('');
-$('#course').value = S.book;
-$('#course').addEventListener('change', e => { S.book = +e.target.value; localStorage.setItem('tdx:view', S.book); renderNav(); });
 $('#navbtn').addEventListener('click', () => { document.body.classList.toggle('navopen'); renderNav(); });
 $('#navshade').addEventListener('click', () => document.body.classList.remove('navopen'));
 $('#find').addEventListener('input', renderNav);
