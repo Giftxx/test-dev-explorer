@@ -41,7 +41,7 @@ def file_for(lesson: str, text: str) -> str:
 
 async def record(text: str, dest: str, sem: asyncio.Semaphore) -> bool:
     async with sem:
-        for attempt in range(5):
+        for attempt in range(12):
             try:
                 tmp = dest + '.part'
                 await edge_tts.Communicate(spoken(text), VOICE, rate=RATE).save(tmp)
@@ -50,7 +50,7 @@ async def record(text: str, dest: str, sem: asyncio.Semaphore) -> bool:
                     return True
             except Exception as e:  # the service drops connections now and then
                 print(f'  retry {attempt + 1}: {type(e).__name__}', file=sys.stderr)
-            await asyncio.sleep(5 + attempt * 10)
+            await asyncio.sleep(min(3 + attempt * 3, 20))
         return False
 
 
