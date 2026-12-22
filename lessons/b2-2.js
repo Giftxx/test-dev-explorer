@@ -235,7 +235,7 @@ function sceneSVG() {
   s += `<text class="${NS}-lcdt" id="${NS}-rd" x="${f(dx)}" y="${f(dy)}" text-anchor="middle">-.----</text>`;
   const jack = (x, col) => { const [jx, jy] = P(x, my + 2.6, .45); return `<circle cx="${f(jx)}" cy="${f(jy)}" r="5" style="fill:${col};stroke:#222;stroke-width:1.2"/>`; };
   s += jack(mx + 2.6, '#d22f2a') + jack(mx + 3.15, '#1c1c1e');
-  for (let k = 0; k < 3; k++) { const [bx, by] = P(mx + .5 + k * .5, my + 2.6, .45); s += `<rect x="${f(bx - 6)}" y="${f(by - 4)}" width="12" height="8" rx="2" style="fill:#8b929a;stroke:#555;stroke-width:.8"/>`; }
+  for (let k = 0; k < 3; k++) { const [bx, by] = P(mx + .5 + k * .5, my + 2.6, .3); s += `<circle cx="${f(bx)}" cy="${f(by + 6)}" r="3.2" style="fill:#8b929a;stroke:#555;stroke-width:.8"/>`; }
   const [lj, lk] = P(mx + 2.6, my + 2.6, .45), [bj, bk] = P(mx + 3.15, my + 2.6, .45), [gx, gy] = P(.8, 2.6, 1.42);
   s += `<path class="${NS}-lead r" d="M${f(lj)},${f(lk)} C${f(lj + 4)},${f(lk + 90)} ${f(tx + 10)},${f(ty + 150)} ${f(tx)},${f(ty)}"/><path class="${NS}-lead k" d="M${f(bj)},${f(bk)} C${f(bj + 4)},${f(bk + 110)} ${f(gx - 10)},${f(gy + 160)} ${f(gx)},${f(gy)}"/>`;
   const [nx, ny] = P(0, 1.6, 1.4), [mnx, mny] = P(mx + 3.6, my, 1.7);

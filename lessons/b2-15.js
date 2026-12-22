@@ -165,7 +165,7 @@ function frame(api, dt) {
   // log lines travel from the station PC to the log file icon
   const LF = api.q('#x15lgf'); if (LF) LF.style.opacity = M.logIcon ? 1 : 0;
   const L = api.q('#x15lg');
-  if (M.logFlow && L) { const t = (ph * 2) % 1, [x1, y1] = I.P(4.2, .3, 2.4), [x2, y2] = I.P(5.6, -1.6, 2.6); L.setAttribute('transform', `translate(${(x1 + (x2 - x1) * t).toFixed(1)},${(y1 + (y2 - y1) * t).toFixed(1)})`); L.style.opacity = 1; }
+  if (M.logFlow && L) { const t = (ph * 2) % 1, [x1, y1] = I.P(4.2, .3, 2.4), [x2, y2] = I.P(6.6, -2.4, 2.6); L.setAttribute('transform', `translate(${(x1 + (x2 - x1) * t).toFixed(1)},${(y1 + (y2 - y1) * t).toFixed(1)})`); L.style.opacity = 1; }
   else if (L) L.style.opacity = 0;
   // pogo pins pulse while a station tests
   api.qa('.x15-pin').forEach((p, i) => { const on = M.run && p.dataset.s === M.run; p.setAttribute('class', 'x15-pin' + (on && Math.sin(blink / 150 + i) > 0 ? ' on' : '')); });
@@ -477,7 +477,7 @@ TDX.add({
     const bd = (id, col, tag, tcol) => { const [x0, y0, z0] = boardAt('A'); const [tx, ty] = P(x0 + 1.2, y0 + 1.6, z0 + .2); return `<g id="${id}">${cbox(x0, y0, z0, 2.5, 1.8, .09, '#1f6b3a')}${I.ic(x0 + .5, y0 + .45, .9, .8, '', {z: z0 + .09, pins: 5, quad: true})}${I.smdR(x0 + 1.7, y0 + .5, z0 + .09, '102', {L: .5, W: .25, fs: 5})}<g transform="translate(${tx.toFixed(1)},${ty.toFixed(1)})"><rect x="-24" y="-9" width="48" height="15" rx="3" style="fill:${col};stroke:#00000055"/><text class="x15-tag" x="0" y="2" text-anchor="middle" style="fill:${tcol}">${tag}</text></g></g>`; };
     s += bd('x15bg', '#f2c94c', 'golden', '#3a2900') + bd('x15bs', '#e0453b', 'SN0123', '#fff');
     // log file icon (step 2)
-    { const [x, y] = P(5.6, -1.6, 2.6); s += `<g id="x15lgf" style="opacity:0"><rect x="${(x - 12).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="26" height="32" rx="2" style="fill:#fbfbf6;stroke:#7a7f85"/><text class="x15-sb" x="${(x + 2).toFixed(1)}" y="${(y + 30).toFixed(1)}" text-anchor="middle">fct_debug.log</text></g>`; }
+    { const [x, y] = P(6.6, -2.4, 2.6); s += `<g id="x15lgf" style="opacity:0"><rect x="${(x - 12).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="26" height="32" rx="2" style="fill:#fbfbf6;stroke:#7a7f85"/><text class="x15-sb" x="${(x + 2).toFixed(1)}" y="${(y + 30).toFixed(1)}" text-anchor="middle">fct_debug.log</text></g>`; }
     s += `<g id="x15lg" style="opacity:0"><rect x="-7" y="-4" width="14" height="8" rx="1"/><line x1="-4" y1="0" x2="4" y2="0"/></g>`;
     // flat panels
     s += CODE.draw() + TERM.draw();

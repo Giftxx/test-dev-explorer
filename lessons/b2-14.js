@@ -21,12 +21,12 @@ function ptAt(pts, t) {
 let I;
 const P3 = a => a.map(p => I.P(...p));
 const NET = {
-  push: [[1.5, 9, .05], [1.5, 6.5, .05], [6, 6.5, .05], [6, 5, .05]],
-  pr: [[8, 4, .05], [12, 4, .05], [12, 5.5, .05], [13.6, 5.5, .05]],
-  bench: [[6.5, 6, .05], [6.5, 9.5, .05], [7.6, 9.5, .05]],
-  line: [[8.2, 5.5, .05], [10.5, 8.5, .05], [14, 8.5, .05], [14, 10, .05]]
+  push: [[1.5, 11.6, .05], [1.5, 9.5, .05], [5.6, 9.5, .05], [5.6, 8.2, .05]],
+  pr: [[7.2, 7, .05], [10, 7, .05], [10, 2.4, .05], [12.4, 2.4, .05]],
+  bench: [[6.6, 8.2, .05], [6.6, 10.5, .05], [9, 10.5, .05], [9, 11.6, .05]],
+  line: [[7.2, 7.6, .05], [14.6, 7.6, .05], [14.6, 7.8, .05], [15, 7.8, .05]]
 };
-const ST = [0, 1, 2].map(i => 13.4 + i * 2.2);
+const ST = [0, 1, 2].map(i => 15 + i * 2.5);
 
 /* ---------- flat terminal ---------- */
 const TM = {x: 14, y: 12, w: 500, lh: 17, n: 10};
@@ -208,32 +208,32 @@ const CARDS = [cardVer, cardRev, cardCheck, cardRoll];
 
 /* ---------- cues ---------- */
 const CUE = [
-  [a => { setP(a, {mode: 'semver', ver: [1, 2, 0], bump: -1}); hp(a, ['x214hdev']); fire((async () => { for (let i = 0; i < 3; i++) { await a.sleep(700); setP(a, {bump: i}); } })()); chipAt(a, [1.5, 10, 1.6], 0, -40, 'เลขเวอร์ชันสามส่วน'); },
+  [a => { setP(a, {mode: 'semver', ver: [1, 2, 0], bump: -1}); hp(a, ['x214hdev']); fire((async () => { for (let i = 0; i < 3; i++) { await a.sleep(700); setP(a, {bump: i}); } })()); chipAt(a, [1.5, 13, 1.6], 0, -40, 'เลขเวอร์ชันสามส่วน'); },
    a => { setP(a, {bump: 0}); fire((async () => { await a.sleep(900); setP(a, {ver: [2, 0, 0]}); await a.sleep(1500); setP(a, {ver: [1, 2, 0], bump: -1}); })()); a.chip(780, 230, 'MAJOR ขึ้น = ใช้แทนของเดิมไม่ได้', 'bad'); },
    a => { fire((async () => { setP(a, {bump: 1}); await a.sleep(1100); setP(a, {ver: [1, 3, 0]}); await a.sleep(1300); setP(a, {bump: 2}); await a.sleep(1100); setP(a, {ver: [1, 3, 1]}); await a.sleep(1300); setP(a, {ver: [1, 3, 0], bump: 1}); })()); a.chip(780, 230, 'เพิ่มความสามารถ MINOR, แก้บั๊ก PATCH'); },
-   a => { burst(a, 'line', 5000); hp(a, ['x214hline']); fire(tType(a, 'grep -n VERSION fct.py', ['12:VERSION = "1.3.0"  # ให้ตรงกับ tag ที่ปล่อย', '88:       "sw_ver": VERSION}'])); fire((async () => { for (let n = 1; n <= 3; n++) { await a.sleep(800); datalogB(a, '1.3.0', n); } })()); chipAt(a, [ST[1], 9.5, 2], 0, -30, 'sw_ver ลง datalog ทุกแถว'); },
-   a => { setP(a, {mode: 'tl', commits: 6, tags: [[1, 'v1.2.0']], branch: 0}); hp(a, ['x214hgit']); burst(a, 'push', 4000); fire(tType(a, 'git tag -a v1.3.0 -m "FCT release 1.3.0"').then(() => setP(a, {tags: [[1, 'v1.2.0'], [5, 'v1.3.0']]}))); chipAt(a, [7, 4, 3.4], 0, -30, 'tag ติดที่ commit ที่ปล่อย'); },
-   a => { M.push = 1; fire(tType(a, 'git push origin v1.3.0', ['To git.example:fct.git', {t: ' * [new tag]         v1.3.0 -> v1.3.0', c: 'g'}]).then(() => tType(a, 'git tag', ['v1.2.0', 'v1.3.0']))); fire(a.sleep(4500).then(() => { M.push = 0; })); chipAt(a, [6, 6.5, .2], 0, -20, 'push ปกติไม่ส่ง tag ต้องสั่งเอง', 'may'); },
+   a => { burst(a, 'line', 5000); hp(a, ['x214hline']); fire(tType(a, 'grep -n VERSION fct.py', ['12:VERSION = "1.3.0"  # ให้ตรงกับ tag ที่ปล่อย', '88:       "sw_ver": VERSION}'])); fire((async () => { for (let n = 1; n <= 3; n++) { await a.sleep(800); datalogB(a, '1.3.0', n); } })()); chipAt(a, [ST[1] + 1, 8.6, 2], 0, -30, 'sw_ver ลง datalog ทุกแถว'); },
+   a => { setP(a, {mode: 'tl', commits: 6, tags: [[1, 'v1.2.0']], branch: 0}); hp(a, ['x214hgit']); burst(a, 'push', 4000); fire(tType(a, 'git tag -a v1.3.0 -m "FCT release 1.3.0"').then(() => setP(a, {tags: [[1, 'v1.2.0'], [5, 'v1.3.0']]}))); chipAt(a, [6, 7, 3.4], 0, -30, 'tag ติดที่ commit ที่ปล่อย'); },
+   a => { M.push = 1; fire(tType(a, 'git push origin v1.3.0', ['To git.example:fct.git', {t: ' * [new tag]         v1.3.0 -> v1.3.0', c: 'g'}]).then(() => tType(a, 'git tag', ['v1.2.0', 'v1.3.0']))); fire(a.sleep(4500).then(() => { M.push = 0; })); chipAt(a, [5.6, 9.5, .2], 0, -20, 'push ปกติไม่ส่ง tag ต้องสั่งเอง', 'may'); },
    a => { fire(tType(a, 'git show v1.3.0 | head -4', ['tag v1.3.0', 'Tagger: Somchai <somchai@example>', 'Date:   Fri Nov 28 09:12 2026', 'FCT release 1.3.0'])); hp(a, ['x214hgit']); a.chip(780, 230, 'ใคร ติดเมื่อไร ที่ commit ไหน'); },
    a => { setP(a, {mode: 'tl'}); fire((async () => { for (let i = 0; i < 2; i++) { setP(a, {tags: [[1, 'v1.2.0'], [5, 'v1.3.0']]}); await a.sleep(900); setP(a, {tags: [[1, 'v1.2.0'], [5, 'v1.3.0'], [5, 'v1.3.0']]}); await a.sleep(600); } })()); a.chip(780, 230, 'ปล่อยแล้ว ห้ามย้าย tag ออกเลขใหม่แทน', 'bad'); }],
-  [a => { setP(a, {mode: 'tl', commits: 4, tags: [[1, 'v1.2.0']], branch: 0, merged: false}); fire((async () => { for (let b = 1; b <= 3; b++) { setP(a, {branch: b}); await a.sleep(700); } })()); hp(a, ['x214hdev', 'x214hgit']); burst(a, 'push', 4500); fire(tType(a, 'git push -u origin fix/psu-timeout')); chipAt(a, [1.5, 10, 1.6], 0, -40, 'PR คือคำขอรวม branch เข้า main'); },
-   a => { setP(a, {mode: 'pr', prStep: 1, cm: []}); burst(a, 'pr', 4000); hp(a, ['x214hrev']); chipAt(a, [14.5, 5, 1.6], 0, -40, 'พี่อ่าน diff บนเว็บ GitHub หรือ GitLab'); },
+  [a => { setP(a, {mode: 'tl', commits: 4, tags: [[1, 'v1.2.0']], branch: 0, merged: false}); fire((async () => { for (let b = 1; b <= 3; b++) { setP(a, {branch: b}); await a.sleep(700); } })()); hp(a, ['x214hdev', 'x214hgit']); burst(a, 'push', 4500); fire(tType(a, 'git switch -c fix/psu-timeout', ["Switched to a new branch 'fix/psu-timeout'"]).then(() => tType(a, 'git commit -am "PSU timeout 2 s เป็น 5 s"', ['[fix/psu-timeout 4c7e2a1] PSU timeout 2 s เป็น 5 s'])).then(() => tType(a, 'git push -u origin fix/psu-timeout', ['remote: Create a pull request for fix/psu-timeout', {t: ' * [new branch]      fix/psu-timeout', c: 'g'}]))); chipAt(a, [1.5, 13, 1.6], 0, -40, 'PR คือคำขอรวม branch เข้า main'); },
+   a => { setP(a, {mode: 'pr', prStep: 1, cm: []}); burst(a, 'pr', 4000); hp(a, ['x214hrev']); chipAt(a, [14, 2.4, 1.6], 0, -40, 'พี่อ่าน diff บนเว็บ GitHub หรือ GitLab'); },
    a => { setP(a, {prStep: 2}); fire((async () => { for (const i of [1, 2, 10]) { await a.sleep(1000); setP(a, {cm: PN.cm.concat(i)}); } })()); reviewB(a, 'ความปลอดภัย'); hp(a, ['x214hrev', 'x214hpsu']); a.chip(780, 230, 'ตั้งขีดจำกัดกระแสก่อนเปิดไฟ ปิดไฟใน finally', 'bad'); },
    a => { fire((async () => { for (const i of [4, 9]) { await a.sleep(1000); setP(a, {cm: PN.cm.concat(i)}); } })()); reviewB(a, 'การดักผิด'); a.chip(780, 230, 'retry มีเพดาน error ไม่ถูกกลืนเงียบ', 'may'); },
    a => { fire((async () => { await a.sleep(800); setP(a, {cm: PN.cm.concat(6)}); reviewB(a, 'เกณฑ์'); await a.sleep(1600); setP(a, {cm: PN.cm.concat(7)}); reviewB(a, 'ค่าตายตัว'); })()); a.chip(780, 230, 'เกณฑ์มีเอกสารไหม ค่าตายตัวไม่ฝังในโค้ด'); },
    a => { reviewB(a, 'ขนาด'); setP(a, {prStep: 3}); burst(a, 'push', 4000); fire(tType(a, 'git commit -am "ตั้ง CURR ก่อน OUTP ON, OUTP OFF ใน finally" && git push')); a.chip(780, 230, 'แก้ แล้ว push เพิ่ม PR อัปเดตเอง'); },
    a => { fire((async () => { setP(a, {prStep: 4}); M.prBack = 1; await a.sleep(1800); setP(a, {prStep: 5, mode: 'tl', branch: 3, merged: true, commits: 6}); M.prBack = 0; })()); hp(a, ['x214hgit']); a.chip(780, 230, 'รวมเข้า main ได้หลังอนุมัติเท่านั้น', 'may'); },
    a => { hp(a, []); setP(a, {mode: 'pr', prStep: 5, cm: [1, 2, 4, 6, 7, 9, 10]}); a.chip(780, 230, 'ถูกคอมเมนต์เยอะไม่ใช่เรื่องเสียหน้า'); }],
-  [a => { setP(a, {mode: 'check', ck: [0, 0, 0, 0, 0, 0]}); checkB(a); hp(a, ['x214hbench']); burst(a, 'bench', 4000); chipAt(a, [9, 10.5, 1.2], 0, -40, 'ครบทุกข้อค่อยปล่อย'); },
-   a => { fire((async () => { lamp(a, 0, '...'); await spin(a, 1200); lamp(a, 0, 'PASS'); PN.ck[0] = 1; pRender(a); checkB(a); })()); fire(tType(a, 'python fct.py --sn GOLDEN-01', [{t: 'RESULT SN=GOLDEN-01 PASS', c: 'g'}])); chipAt(a, [8.4, 10.5, 1.2], 0, -40, 'golden unit ต้องผ่าน', ''); },
-   a => { fire((async () => { lamp(a, 1, '...'); await spin(a, 1200); lamp(a, 1, 'FAIL'); PN.ck[1] = 1; pRender(a); checkB(a); })()); fire(tType(a, 'python fct.py --sn BAD-07', [{t: 'RESULT SN=BAD-07 FAIL VOUT_3V3', c: 'r'}])); chipAt(a, [10.4, 10.5, 1.2], 0, -40, 'บอร์ดที่รู้ว่าเสีย ต้อง FAIL', 'may'); },
-   a => { fire((async () => { lamp(a, 1, '...'); await a.sleep(900); lamp(a, 1, 'PASS'); PN.ck[1] = -1; pRender(a); checkB(a); await a.sleep(3000); lamp(a, 1, 'FAIL'); PN.ck[1] = 1; pRender(a); checkB(a); })()); chipAt(a, [10.4, 10.5, 1.2], 0, -40, 'โปรแกรมที่ตอบ PASS ตลอดก็ผ่าน golden ได้', 'bad'); },
+  [a => { setP(a, {mode: 'check', ck: [0, 0, 0, 0, 0, 0]}); checkB(a); hp(a, ['x214hbench']); burst(a, 'bench', 4000); chipAt(a, [9.5, 12, 1.2], 0, -40, 'ครบทุกข้อค่อยปล่อย'); },
+   a => { fire((async () => { lamp(a, 0, '...'); await spin(a, 1200); lamp(a, 0, 'PASS'); PN.ck[0] = 1; pRender(a); checkB(a); })()); fire(tType(a, 'python fct.py --sn GOLDEN-01', [{t: 'RESULT SN=GOLDEN-01 PASS', c: 'g'}])); chipAt(a, [9.2, 12.6, 1.2], 0, -40, 'golden unit ต้องผ่าน', ''); },
+   a => { fire((async () => { lamp(a, 1, '...'); await spin(a, 1200); lamp(a, 1, 'FAIL'); PN.ck[1] = 1; pRender(a); checkB(a); })()); fire(tType(a, 'python fct.py --sn BAD-07', [{t: 'RESULT SN=BAD-07 FAIL VOUT_3V3', c: 'r'}])); chipAt(a, [12, 12.6, 1.2], 0, -40, 'บอร์ดที่รู้ว่าเสีย ต้อง FAIL', 'may'); },
+   a => { fire((async () => { lamp(a, 1, '...'); await a.sleep(900); lamp(a, 1, 'PASS'); PN.ck[1] = -1; pRender(a); checkB(a); await a.sleep(3000); lamp(a, 1, 'FAIL'); PN.ck[1] = 1; pRender(a); checkB(a); })()); chipAt(a, [12, 12.6, 1.2], 0, -40, 'โปรแกรมที่ตอบ PASS ตลอดก็ผ่าน golden ได้', 'bad'); },
    a => { fire(tType(a, 'python compare.py v1.2.0.csv v1.3.0.csv', ['VOUT_3V3  3 แถว  ต่างกัน 0 แถว', {t: 'same', c: 'g'}]).then(() => { PN.ck[2] = 1; pRender(a); checkB(a); })); a.chip(780, 230, 'datalog เทียบเวอร์ชันเก่า ค่าเท่าเดิม'); },
    a => { fire(tType(a, 'python fct.py --sn GOLDEN-01 --time', ['test time 42 s เป็น 44 s (ตัวอย่าง)']).then(() => { PN.ck[3] = 1; pRender(a); checkB(a); })); a.chip(780, 230, 'เวลาไม่เพิ่มเกินที่ตกลง'); },
    a => { fire((async () => { PN.ck[4] = 1; pRender(a); checkB(a); await a.sleep(1400); PN.ck[5] = 1; pRender(a); checkB(a); burst(a, 'push', 3000); })()); hp(a, ['x214hgit', 'x214hrev']); a.chip(780, 230, 'รีวิว อนุมัติ แล้วติด tag และ push tag'); },
-   a => { burst(a, 'line', 5000); fire(a.sleep(1500).then(() => lineVer(a, 'v1.3.0', false))); hp(a, ['x214hline']); chipAt(a, [ST[1], 9.5, 2], 0, -30, 'ครบแล้วจึงปล่อยเข้าไลน์'); }],
-  [a => { lineVer(a, 'v1.3.0', true); burst(a, 'line', 5000); setP(a, {mode: 'roll', roll: 0, eco: -1}); hp(a, ['x214hline']); chipAt(a, [ST[1], 9.5, 2], 0, -30, 'v1.3.0 ไลน์ fail เพิ่ม', 'bad'); },
-   a => { setP(a, {roll: 1}); fire((async () => { await a.sleep(1400); M.line = 1; lineVer(a, 'v1.3.0', true); await a.sleep(1800); lineVer(a, 'v1.2.0', false); await a.sleep(1500); M.line = 0; })()); chipAt(a, [ST[1], 9.5, 2], 0, -30, 'วาง v1.2.0 กลับลงสถานี (deploy)'); },
+   a => { burst(a, 'line', 5000); fire(a.sleep(1500).then(() => lineVer(a, 'v1.3.0', false))); hp(a, ['x214hline']); chipAt(a, [ST[1] + 1, 8.6, 2], 0, -30, 'ครบแล้วจึงปล่อยเข้าไลน์'); }],
+  [a => { lineVer(a, 'v1.3.0', true); burst(a, 'line', 5000); setP(a, {mode: 'roll', roll: 0, eco: -1}); hp(a, ['x214hline']); chipAt(a, [ST[1] + 1, 8.6, 2], 0, -30, 'v1.3.0 ไลน์ fail เพิ่ม', 'bad'); },
+   a => { setP(a, {roll: 1}); fire((async () => { await a.sleep(1400); M.line = 1; lineVer(a, 'v1.3.0', true); await a.sleep(1800); lineVer(a, 'v1.2.0', false); await a.sleep(1500); M.line = 0; })()); chipAt(a, [ST[1] + 1, 8.6, 2], 0, -30, 'วาง v1.2.0 กลับลงสถานี (deploy)'); },
    a => { setP(a, {roll: 2}); fire(tType(a, 'git switch --detach v1.2.0', ['HEAD is now at 9b1f0d3 ...  # ดูโค้ดเก่าในเครื่องเรา']).then(() => tType(a, 'git switch main && git revert 4c7e2a1', [{t: '[main 7d22c90] Revert "PSU timeout 5 s" (ตัวอย่าง)', c: 'g'}]))); hp(a, ['x214hdev']); a.chip(780, 230, 'revert ไม่ลบประวัติ เพิ่ม commit ที่หักล้าง'); },
    a => { hp(a, ['x214hline', 'x214hgit']); a.chip(780, 230, 'ถอยในไลน์ = deploy ของโรงงาน แยกจาก Git', 'may'); burst(a, 'push', 3500); },
    a => { fire((async () => { for (let i = 0; i < 4; i++) { setP(a, {eco: i}); await a.sleep(1100); } })()); hp(a, []); a.chip(780, 230, 'Git บอกว่าแก้อะไร ECO บอกว่าใครอนุมัติให้ใช้'); },
@@ -350,7 +350,7 @@ TDX.add({
 #scene .x214-scr{fill:#1d2328;stroke:#0d1013;stroke-width:1}#scene .x214-cl{stroke:#9fe3b5;stroke-width:1.6}#scene .x214-cl.y{stroke:#f4c64e}
 #scene .x214-lamp{fill:#555}#scene .x214-lamp.ok{fill:#36d46f}#scene .x214-lamp.bad{fill:#e04848}
 #scene .x214-lt{font:700 11px var(--mono)}
-#scene .x214-sv{font:700 10.5px var(--mono);fill:#9fe3b5!important}
+#scene .x214-sv{font:700 12px var(--mono);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
 #scene .x214-sled{fill:#36d46f}#scene .x214-sled.bad{fill:#e04848}
 #scene .x214-led{fill:#36d46f}
 #scene .x214-hl{fill:none;stroke:var(--y);stroke-width:3;opacity:0;transition:opacity .25s}#scene .x214-hl.on{opacity:1}
@@ -424,34 +424,34 @@ TDX.add({
       q: {q: 'git revert ทำอะไรกับประวัติ', o: ['ลบ commit ที่ผิดทิ้ง', 'สร้าง commit ใหม่ที่กลับค่าที่แก้ไว้ ประวัติไม่หาย', 'ย้าย tag กลับไป v1.2.0'], a: 1, w: 'revert ไม่ลบประวัติ แต่เพิ่ม commit ที่กลับค่าที่แก้ไว้'}}
   ],
   draw(api) {
-    I = api.iso(22, 470, 236);
+    I = api.iso(27, 520, 175);
     const {P, fy, fx, text, line, path, cbox, ic, pts} = I;
     const hl = (id, a) => `<polygon class="x214-hl" id="${id}" points="${pts(a)}"/>`;
     const r3 = (x0, y0, x1, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
-    let s = I.grid(-2, 22, 0, 14);
+    let s = I.grid(-1, 22, 0, 15);
     for (const k in NET) s += path(NET[k], 'x214-net');
     // our laptop
     const lap = (x, y, id) => { let o = cbox(x, y, 0, 3, 2, .12, '#9aa3ab') + cbox(x + .1, y + .1, .12, 2.8, 1.8, .02, '#3a3f45') + fx(x, y, y + 2, .14, 1.9, 'x214-scr'); for (let i = 0; i < 4; i++) o += `<line class="x214-cl ${i % 2 ? 'y' : ''}" id="${id}${i}" ${(() => { const [a1, b1] = P(x - .01, y + .3, 1.6 - i * .33), [a2, b2] = P(x - .01, y + .9 + (i % 3) * .3, 1.6 - i * .33); return `x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}"`; })()}/>`; return o; };
-    s += cbox(-.4, 8.6, 0, 3.8, 2.8, .02, '#d9dde1') + lap(0, 9, 'x214cl') + text(1.5, 11.6, 0, 'โน้ตบุ๊กของเรา', 'x214-lb', 16) + hl('x214hdev', r3(-.4, 8.6, 3.4, 11.4, .1));
+    s += cbox(-.4, 11.6, 0, 3.8, 2.8, .02, '#d9dde1') + lap(0, 12, 'x214cl') + text(1.5, 14.4, 0, 'โน้ตบุ๊กของเรา', 'x214-lb', 18) + hl('x214hdev', r3(-.4, 11.6, 3.4, 14.4, .1));
     // Git server
-    s += cbox(6, 3, 0, 2.2, 2.2, 3.2, '#3a3f45');
-    for (let i = 0; i < 4; i++) s += fy(5.2, 6.15, 8.05, .3 + i * .72, .82 + i * .72, '') .replace('class=""', 'style="fill:#262a2f;stroke:#555"');
-    for (let i = 0; i < 3; i++) { const [x, y] = P(7.7, 5.2, .55 + i * .72); s += `<circle class="x214-led" id="x214led${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`; }
-    s += text(7.1, 5.2, 3.6, 'เซิร์ฟเวอร์ Git', 'x214-lb', -6) + hl('x214hgit', r3(5.8, 2.8, 8.4, 5.4, 3.3));
+    s += cbox(5, 6, 0, 2.2, 2.2, 3.2, '#3a3f45');
+    for (let i = 0; i < 4; i++) s += fy(8.2, 5.15, 7.05, .3 + i * .72, .82 + i * .72, '') .replace('class=""', 'style="fill:#262a2f;stroke:#555"');
+    for (let i = 0; i < 3; i++) { const [x, y] = P(6.7, 8.2, .55 + i * .72); s += `<circle class="x214-led" id="x214led${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`; }
+    s += text(6.1, 7.1, 3.3, 'เซิร์ฟเวอร์ Git', 'x214-lb', -10) + hl('x214hgit', r3(4.8, 5.8, 7.4, 8.4, 3.3));
     // reviewer
-    s += cbox(13.2, 3.6, 0, 3.8, 2.8, .02, '#d9dde1');
-    { const x = 13.6, y = 4; s += cbox(x, y, 0, 3, 2, .12, '#9aa3ab') + cbox(x + .1, y + .1, .12, 2.8, 1.8, .02, '#3a3f45') + fx(x, y, y + 2, .14, 1.9, 'x214-scr'); const [a, b] = P(x - .01, y + 1, 1.2); s += `<rect id="x214cur" x="${(a - 2).toFixed(1)}" y="${(b - 6).toFixed(1)}" width="4" height="10" style="fill:#f4c64e"/>`; }
-    s += text(15.1, 6.6, 0, 'พี่ผู้รีวิว', 'x214-lb', 16) + hl('x214hrev', r3(13.2, 3.6, 17, 6.4, .1));
+    s += cbox(12, 1, 0, 3.8, 2.8, .02, '#d9dde1');
+    { const x = 12.4, y = 1.4; s += cbox(x, y, 0, 3, 2, .12, '#9aa3ab') + cbox(x + .1, y + .1, .12, 2.8, 1.8, .02, '#3a3f45') + fx(x, y, y + 2, .14, 1.9, 'x214-scr'); const [a, b] = P(x - .01, y + 1, 1.2); s += `<rect id="x214cur" x="${(a - 2).toFixed(1)}" y="${(b - 6).toFixed(1)}" width="4" height="10" style="fill:#f4c64e"/>`; }
+    s += text(13.9, 3.8, 0, 'พี่ผู้รีวิว', 'x214-lb', 18) + hl('x214hrev', r3(12, 1, 15.8, 3.8, .1));
     // test bench: bench PSU, golden unit, known-bad board
-    s += cbox(5.6, 9, 0, 7.4, 3.4, .25, '#c3c8cc');
-    s += cbox(5.9, 9.3, .25, 1.6, 1.6, 1.1, '#e3e5e8') + fy(10.9, 6, 7.4, .45, 1.2, '').replace('class=""', 'style="fill:#2a1212;stroke:#555"');
-    s += text(6.7, 10.9, .85, '3.30', 'x214-lt', 4).replace('class="x214-lt"', 'class="x214-lt" style="fill:#ff6b5b"') + hl('x214hpsu', r3(5.8, 9.2, 7.6, 11, 1.4));
-    const brd = (x, i, t) => { let o = cbox(x, 9.6, .25, 1.7, 1.3, .08, '#1f6b3a') + ic(x + .5, 9.9, .7, .6, '', {z: .33, pins: 3}); const [lx, ly] = P(x + .85, 11, .5); o += `<circle class="x214-lamp" id="x214lp${i}" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5"/><text class="x214-lt" id="x214lt${i}" x="${lx.toFixed(1)}" y="${(ly + 20).toFixed(1)}" text-anchor="middle">...</text>`; o += text(x + .85, 12.4, .25, t, 'x214-lb', 18); return o; };
-    s += brd(7.9, 0, 'golden unit') + brd(10.4, 1, 'บอร์ดที่รู้ว่าเสีย');
-    s += hl('x214hbench', r3(5.6, 9, 13, 12.4, .3));
+    s += cbox(6, 11, 0, 7.4, 3.4, .25, '#c3c8cc');
+    s += cbox(6.3, 11.3, .25, 1.6, 1.6, 1.1, '#e3e5e8') + fy(12.9, 6.4, 7.8, .45, 1.2, '').replace('class=""', 'style="fill:#2a1212;stroke:#555"');
+    s += text(7.1, 12.9, .85, '3.30', 'x214-lt', 4).replace('class="x214-lt"', 'class="x214-lt" style="fill:#ff6b5b"') + hl('x214hpsu', r3(6.2, 11.2, 8, 13, 1.4));
+    const brd = (x, i, t) => { let o = cbox(x, 11.6, .25, 1.7, 1.3, .08, '#1f6b3a') + ic(x + .5, 11.9, .7, .6, '', {z: .33, pins: 3}); const [lx, ly] = P(x + .85, 13.2, .5); o += `<circle class="x214-lamp" id="x214lp${i}" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5"/><text class="x214-lt" id="x214lt${i}" x="${lx.toFixed(1)}" y="${(ly + 20).toFixed(1)}" text-anchor="middle">...</text>`; o += text(x + .85, 14.4, .25, t, 'x214-lb', 18); return o; };
+    s += brd(8.4, 0, 'golden unit') + brd(11.2, 1, 'บอร์ดที่รู้ว่าเสีย');
+    s += hl('x214hbench', r3(6, 11, 13.4, 14.4, .3));
     // three line stations
-    ST.forEach((x, i) => { s += cbox(x, 10, 0, 1.8, 1.6, 1.6, '#c9cdd2') + fy(11.6, x + .2, x + 1.6, .7, 1.4, 'x214-scr'); const [a, b] = P(x + .9, 11.6, 1.05); s += `<text class="x214-sv" id="x214sv${i}" x="${a.toFixed(1)}" y="${(b + 4).toFixed(1)}" text-anchor="middle">v1.2.0</text>`; const [c, d] = P(x + 1.5, 11.6, .35); s += `<circle class="x214-sled ok" id="x214sl${i}" cx="${c.toFixed(1)}" cy="${d.toFixed(1)}" r="3.4"/>`; s += text(x + .9, 11.6, 0, 'สถานี ' + (i + 1), 'x214-lb', 16); });
-    s += hl('x214hline', r3(13.2, 9.8, 20.2, 11.8, 1.7));
+    ST.forEach((x, i) => { s += cbox(x, 7, 0, 2.1, 1.6, 1.6, '#c9cdd2') + fy(8.6, x + .12, x + 1.98, .7, 1.4, 'x214-scr'); const [a, b] = P(x + 1.05, 7.8, 1.6); s += `<text class="x214-sv" id="x214sv${i}" x="${a.toFixed(1)}" y="${(b + 4).toFixed(1)}" text-anchor="middle">v1.2.0</text>`; const [c, d] = P(x + 1.8, 8.6, .35); s += `<circle class="x214-sled ok" id="x214sl${i}" cx="${c.toFixed(1)}" cy="${d.toFixed(1)}" r="3.4"/>`; s += text(x + 1.05, 8.6, 0, 'สถานี ' + (i + 1), 'x214-lb', 18); });
+    s += hl('x214hline', r3(14.8, 6.8, 22.3, 8.8, 1.7));
     for (let i = 0; i < 18; i++) s += `<circle class="x214-dot" id="x214d${i}" r="4.6"/>`;
     // terminal + panel
     s += `<rect class="x214-tb" x="${TM.x}" y="${TM.y}" width="${TM.w}" height="${TM.n * TM.lh + 32}" rx="6"/><text class="x214-tt" x="${TM.x + 12}" y="${TM.y + 17}">โน้ตบุ๊กของเรา (ตัวอย่าง)</text>`;

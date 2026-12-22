@@ -267,10 +267,10 @@ const CUE = [
    a => { ioPush(a, '$ i2cget -y 1 0x40 0x8b w', 's'); ioPush(a, '0x0699', 'r'); chip(a, 'read_word_data ต่อให้แล้ว ได้ 0x0699 = 1689'); M.q.push(tx('rq', '0x40 อ่าน 0x8B', {})); },
    a => { wordShow(a, 0x99, 0x06, true); chip(a, 'ต่อเองผิดลำดับ ได้ 0x9906 ผิดไปมาก', 'bad'); },
    a => { hp(a, []); wordShow(a, 0x99, 0x06, false); hl(a, [14, 15]); chip(a, 'ค่า word ยังเป็นเลขดิบ ต้องถอดก่อน'); }],
-  [a => { hl(a, [11]); hp(a, ['x6hd2']); l16Show(a, 0x17, 0x0699); S.v = 0; railShow(a); M.q.push(tx('rq', '0x40 อ่าน 0x20', {once: true}), tx('rp', '0x17', {once: true})); a.pan(800); },
+  [a => { hl(a, [11]); hp(a, ['x6hd2']); l16Show(a, 0x17, 0x0699); S.v = 0; railShow(a); M.q.push(tx('rq', '0x40 อ่าน 0x20', {once: true}), tx('rp', '0x17', {once: true, io: [['mode = 0x17', 'r']]})); a.pan(800); },
    a => { hl(a, [12]); hp(a, ['x6hmode']); chip(a, 'สามบิตบน 000 = โหมด linear'); },
    a => { hl(a, [3, 4, 5, 6, 13]); hp(a, ['x6hexp']); chip(a, '10111 = 23   23 − 32 = −9'); a.pan(250); },
-   a => { hl(a, [14, 15]); hp(a, ['x6hd2', 'x6hrail']); M.q.push(tx('rq', '0x40 อ่าน 0x8B', {once: true}), tx('rp', '0x0699', {after: a2 => { S.v = 1689 * 2 ** -9; railShow(a2); }, chip: '1689 × 2^−9 = 3.299 V'})); a.pan(800); },
+   a => { hl(a, [14, 15]); hp(a, ['x6hd2', 'x6hrail']); M.q.push(tx('rq', '0x40 อ่าน 0x8B', {once: true}), tx('rp', '0x0699', {io: [['raw = 0x0699 = 1689', 'r'], ['vout = 3.299', 'r']], after: a2 => { S.v = 1689 * 2 ** -9; railShow(a2); }, chip: '1689 × 2^−9 = 3.299 V'})); a.pan(800); },
    a => { l16Show(a, 0x17, 0x0699, true); hp(a, ['x6hd2']); chip(a, 'ลืม signed: 1689 × 2^23 เป็นไปไม่ได้', 'bad'); },
    a => { l16Show(a, 0x17, 0x0699); hl(a, [11, 14, 15]); hp(a, []); chip(a, 'อ่านทั้ง VOUT_MODE และ READ_VOUT เสมอ'); }],
   [a => { hl(a, [16]); hp(a, ['x6hd3']); l11Show(a, 0xF032); S.a = 0; railShow(a); M.q.push(tx('rq', '0x40 อ่าน 0x8C', {once: true}), tx('rp', '0x32', {once: true}), tx('rp', '0xF0', {once: true})); a.pan(800); },
@@ -319,7 +319,7 @@ async function labRun(api) {
       await xmit(api, tx('rq', rq, {hlines: [h]}), true);
       await xmit(api, tx('rp', rp, {io: [[io, 'r']]}), true);
     }
-    l16Show(api, c.mode, c.raw); LB.read = true; labCard(api); api.side(labSide(api));
+    l16Show(api, c.mode, c.raw); api.q('#x6mexp').textContent = 'เลขชี้กำลัง = ?'; api.q('#x6vr').textContent = `${c.raw} × 2^? = ? V`; LB.read = true; labCard(api); api.side(labSide(api));
     chip(api, 'คำนวณแรงดันและกระแส แล้วใส่ในการ์ด');
   } finally { LB.busy = false; }
 }
@@ -583,7 +583,7 @@ TDX.add({
       LB.cur = newChip(); LB.read = false; LB.busy = false; LB.done = 0; LB.broke = false; LB.res = null;
       S.on = true; S.v = 0; S.a = 0; railShow(api);
       codeSet(api, ['from smbus2 import SMBus', 'BUS, ADDR = 1, 0x40', 'VOUT_MODE, READ_VOUT, READ_IOUT = 0x20, 0x8B, 0x8C', '', 'with SMBus(BUS) as bus:  # อ่านอย่างเดียว', '    mode = bus.read_byte_data(ADDR, VOUT_MODE)', '    vraw = bus.read_word_data(ADDR, READ_VOUT)', '    iraw = bus.read_word_data(ADDR, READ_IOUT)', "print(f'mode = {mode:#04x}')", "print(f'READ_VOUT = {vraw:#06x}')", "print(f'READ_IOUT = {iraw:#06x}')", '', '# ถอดเอง แล้วใส่คำตอบในการ์ด'], 'บอร์ด: read_raw.py');
-      ioSet(api, []); diag(api, 2); gridFill(api, 0x77); api.q('#x6warn').style.opacity = 0;
+      ioSet(api, []); diag(api, 2); gridFill(api, 0x77); api.q('#x6mexp').textContent = 'เลขชี้กำลัง = ?'; api.q('#x6vr').textContent = 'กดอ่านชิปก่อน'; api.q('#x6vt').textContent = 'READ_VOUT (0x8B) = ?'; api.q('#x6mt').textContent = 'VOUT_MODE (0x20) = ?'; api.q('#x6warn').style.opacity = 0;
       api.cardB('สูตรจากหน้า 06', 'ใช้ถอดค่า', '<div class="mes"><table><tbody><tr><td>เลขชี้กำลัง V</td><td><code>signed(mode &amp; 0x1F, 5)</code></td></tr><tr><td>แรงดัน</td><td><code>READ_VOUT × 2^เลขชี้กำลัง</code></td></tr><tr><td>กระแส</td><td><code>signed(w &amp; 0x7FF, 11) × 2^signed(w &gt;&gt; 11, 5)</code></td></tr><tr><td>signed</td><td>ถ้าบิตบนสุดเป็น 1 ให้ลบ 2^บิต</td></tr></tbody></table></div>');
       labCard(api); api.side(labSide(api));
     },

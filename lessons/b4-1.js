@@ -409,7 +409,7 @@ TDX.add({
     b += `<path id="x1wr" class="x1-wr" d="M${f1(rx)},${f1(ry)} C${f1(rx - 10)},${f1(ry + 70)} ${f1(ca - 40)},${f1(cc + 60)} ${f1(ca)},${f1(cc)}"/>`;
     b += `<path id="x1wb" class="x1-wb" d="M${f1(bx)},${f1(by)} C${f1(bx - 4)},${f1(by + 56)} ${f1(cb - 30)},${f1(cd + 50)} ${f1(cb)},${f1(cd)}"/>`;
     for (let i = 0; i < 8; i++) b += `<circle class="x1-cd" r="3.4" style="opacity:0"/>`;
-    b += `<text class="sb" x="990" y="246" text-anchor="middle">บอร์ดที่ทดสอบ</text>`;
+    b += `<text class="sb" x="936" y="236" text-anchor="middle">บอร์ดที่ทดสอบ</text>`;
     // probe
     b += `<g id="x1prb"><path class="x1-prbc" d="M14,-46 C40,-70 70,-60 90,-90"/><line class="x1-prbb" x1="4" y1="-12" x2="14" y2="-46"/><circle id="x1tip" cx="0" cy="0" r="3"/></g>`;
     // badges
@@ -420,8 +420,8 @@ TDX.add({
     b += `<g id="x1flow" style="opacity:0;transition:opacity .35s">${[['ก่อน yield', 'OUTP ON'], ['yield', 'ส่งค่าให้เทสต์'], ['เทสต์รัน', 'assert ...'], ['หลัง yield', 'OUTP OFF']].map(([a, m], i) => `<g class="x1-fb"><rect x="${562 + i * 116}" y="10" width="106" height="48" rx="10"/><text x="${615 + i * 116}" y="30">${a}</text><text class="m" x="${615 + i * 116}" y="49">${m}</text></g>`).join('')}<circle id="x1tok" cy="62" r="5" cx="568"/></g>`;
     b += `<polygon class="x1-hl" id="x1h-flow" points="556,4 1030,4 1030,70 556,70"/>`;
     // -q symbols (step 3)
-    b += `<g id="x1sym" style="opacity:0;transition:opacity .35s"><rect x="556" y="8" width="470" height="54" rx="6" style="fill:#1f2427"/>${[['.', 'ผ่าน', '#8fe0a8'], ['F', 'ไม่ผ่าน', '#ff9b9b'], ['E', 'พังตอนเตรียม', '#ffd166'], ['s', 'ข้าม', '#b8c0c8'], ['x', 'รู้ว่าพัง', '#e5a3ff']].map(([c, t, col], i) => `<g class="x1-sy"><text x="${566 + i * 94}" y="42" style="fill:${col};font:700 20px var(--mono)">${c}</text><text x="${582 + i * 94}" y="40" style="fill:#cfd6dc;font:500 12px var(--sans)">${t}</text></g>`).join('')}</g>`;
-    b += `<polygon class="x1-hl" id="x1h-sym" points="550,2 1032,2 1032,68 550,68"/><polygon class="x1-hl" id="x1h-symE" points="748,10 848,10 848,60 748,60"/>`;
+    b += `<g id="x1sym" style="opacity:0;transition:opacity .35s"><rect x="556" y="8" width="470" height="54" rx="6" style="fill:#1f2427"/>${[['.', 'ผ่าน', '#8fe0a8'], ['F', 'ไม่ผ่าน', '#ff9b9b'], ['E', 'พังตอนเตรียม', '#ffd166'], ['s', 'ข้าม', '#b8c0c8'], ['x', 'รู้ว่าพัง', '#e5a3ff']].map(([c, t, col], i) => `<g class="x1-sy"><text x="${[562, 640, 738, 874, 950][i]}" y="42" style="fill:${col};font:700 20px var(--mono)">${c}</text><text x="${[562, 640, 738, 874, 950][i] + 16}" y="40" style="fill:#cfd6dc;font:500 12px var(--sans)">${t}</text></g>`).join('')}</g>`;
+    b += `<polygon class="x1-hl" id="x1h-sym" points="550,2 1032,2 1032,68 550,68"/><polygon class="x1-hl" id="x1h-symE" points="732,10 866,10 866,60 732,60"/>`;
     b += `</g>`;
     s += b;
     // terminal

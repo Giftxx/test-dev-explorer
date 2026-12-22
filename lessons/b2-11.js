@@ -197,12 +197,12 @@ function interlock(sn, st) {
 
 /* ---------- iso scene: FCT-01 with a scanner, burn-in, final and the MES server ---------- */
 let I;
-const SP = {fct: [0, 0], bi: [4.6, 0], fin: [8.8, 0], mes: [4.4, 5.4]};
-const STC = {fct: [1.6, 1.4, 1.5], bi: [5.9, 1.3, 2.6], fin: [10, 1.2, 1.5], mes: [5.35, 6.35, 2.8]};
-const netPath = k => { const [x, y] = SP[k]; return [[x + 1.4, y + 2.8, .05], [x + 1.4, 4.2, .05], [5.35, 4.2, .05], [5.35, 5.4, .05]]; };
+const SP = {fct: [0, 0], bi: [4.6, 0], fin: [8.8, 0], mes: [6.4, 6.4]};
+const STC = {fct: [1.6, 1.4, 1.5], bi: [5.9, 1.3, 2.6], fin: [10, 1.2, 1.5], mes: [7.35, 7.35, 2.8]};
+const netPath = k => { const [x, y] = SP[k]; return [[x + 1.4, y + 2.8, .05], [x + 1.4, 4.2, .05], [7.35, 4.2, .05], [7.35, 6.4, .05]]; };
 function sceneSVG() {
   const {cbox, P, ic, fy, fx, top} = I, f = v => v.toFixed(1);
-  let s = I.grid(-1, 12, -1, 8);
+  let s = I.grid(-1, 12, -1, 9);
   for (const k of ['fct', 'bi', 'fin']) s += `<polyline class="${NS}-net" points="${netPath(k).map(p => P(...p).map(f).join(',')).join(' ')}"/>`;
   const sel = (k, a) => `<polygon class="${NS}-sel" id="${NS}-h${k}" points="${I.pts(a)}"/>`;
   // FCT-01 fixture with the board and its serial label
@@ -227,7 +227,7 @@ function sceneSVG() {
   s += cbox(x, y, 0, 1.9, 1.9, 2.8, '#2a2e33');
   for (let r = 0; r < 5; r++) { s += fy(y + 1.9, x + .15, x + 1.75, .3 + r * .5, .6 + r * .5, `${NS}-ru`); const [lx, ly] = P(x + 1.5, y + 1.9, .45 + r * .5); s += `<circle class="${NS}-led" id="${NS}-led${r}" cx="${f(lx)}" cy="${f(ly)}" r="2.6"/>`; }
   const lab = (k, t, dz, dx = 0, cls = 'nm') => { const [a, b] = P(...STC[k]); return `<text class="${cls}" x="${f(a + dx)}" y="${f(b - dz)}" text-anchor="middle">${t}</text>`; };
-  s += lab('fct', 'FCT-01', 32) + lab('bi', 'burn-in', 52) + lab('fin', 'final', 30) + lab('mes', 'MES', 50) + lab('mes', '(แนวคิด)', 34, 0, 'sb');
+  s += lab('fct', 'FCT-01', 32) + lab('bi', 'burn-in', 52) + lab('fin', 'final', 30) + lab('mes', 'MES', 12, -62) + lab('mes', '(แนวคิด)', -4, -62, 'sb');
   for (let k = 0; k < 6; k++) s += `<circle class="${NS}-pk" id="${NS}-pk${k}" r="6" style="opacity:0"/>`;
   s += `<g id="${NS}-tok" style="opacity:0">${cbox(-.45, -.35, 0, .9, .7, .1, '#1f6b3a')}</g>`;
   return s;
@@ -250,7 +250,8 @@ async function scan(api) {
 async function boardTo(api, from, to, ms = 1400) {
   const t = api.q(`#${NS}-tok`); if (!t) return; t.style.opacity = 1;
   const p0 = I.P(...STC[from].slice(0, 2), 1.4), p1 = I.P(STC[from][0], 3.6, .2), p2 = I.P(STC[to][0], 3.6, .2), p3 = I.P(...STC[to].slice(0, 2), to === 'bi' ? .8 : 1.6);
-  await api.along(t, [p0, p1, p2, p3], ms);
+  const o = I.P(0, 0, 0);
+  await api.along(t, [p0, p1, p2, p3].map(p => [p[0] - o[0], p[1] - o[1]]), ms);
 }
 
 /* ---------- ambient motion ---------- */
@@ -264,9 +265,9 @@ function frame(api, dt) {
 async function ambient(api) {
   do {
     let last = 0;
-    const p = AM.net ? packet(api, ['fct', 'bi', 'fin'][Math.floor(AM.t / 1600) % 3], Math.floor(AM.t / 4800) % 2 === 1) : null;
+    const p = AM.net ? packet(api, ['fct', 'bi', 'fin'][Math.floor(AM.t / 1600) % 3], Math.floor(AM.t / 4800) % 2 === 1).catch(() => {}) : null;
     await api.tween(1600, (e, k) => { const d = (k - last) * 1600; last = k; frame(api, d); });
-    if (p) await p.catch(() => {});
+    if (p) await p;
   } while (talking());
 }
 
@@ -461,6 +462,14 @@ function labCheck(res) {
     {ok: errOk, t: 'อ่านค่าไม่ได้บันทึกเป็น ERROR แยกจาก FAIL', bad: 'นับ ERROR เป็น FAIL บอร์ดดีอาจถูกส่งไปซ่อม'},
     {ok: tzOk, t: 'เวลามีเขตเวลา รวมกับ log ของ burn-in ได้', bad: 'เวลาไม่มีเขตเวลา รวมหลายสถานีแล้วลำดับผิด'}];
 }
+function labCode() {   // the page's code with the learner's choices put in
+  const L = CODE.slice(0, 21);
+  if (LB.tz === 'local') { L[10] = '    now = datetime.now()  # เวลาเครื่อง ไม่มีเขตเวลา'; L[11] = "    row['ts_utc'] = now.strftime('%Y-%m-%d %H:%M:%S')"; }
+  if (LB.mode === 'w') { L[14] = "    # 'w' = เปิดแบบเขียนทับ ล้างไฟล์ทุกครั้งที่เปิด"; L[15] = "    with log.open('w', newline='', encoding='utf-8') as f:"; }
+  if (LB.how === 'join') { L[16] = '        # ต่อสตริงด้วยลูกน้ำเอง ไม่ใช้โมดูล csv'; L[18] = "            f.write(','.join(FIELDS) + '\\n')"; L[19] = "        f.write(','.join(str(row[k]) for k in FIELDS) + '\\n')"; }
+  L.push(`# อ่านกระแสไม่ได้: result='${LB.err}', error='${LB.msg}'`);
+  return L.map((t, i) => ({k: 'code', t, n: i + 1}));
+}
 function labCard(api) {
   const opt = (k, v, t) => `<button data-k="${k}" data-v="${v}" aria-pressed="${LB[k] === v}">${t}</button>`;
   api.cardA('ตั้งค่าแล้วให้สถานีเขียน datalog', 'SN0001 สองรอบ ตามตัวอย่างในหน้า', `<div class="${NS}-opt"><span>เวลา</span>${opt('tz', 'local', 'เวลาเครื่อง ไม่บอกเขต')}${opt('tz', 'utc', 'UTC ISO 8601')}</div>
@@ -469,7 +478,7 @@ function labCard(api) {
    <div class="${NS}-opt"><span>อ่านค่าไม่ได้</span>${opt('err', 'FAIL', 'บันทึก FAIL')}${opt('err', 'ERROR', 'บันทึก ERROR')}</div>
    <div class="${NS}-row">ข้อความ error <input id="${NS}-lm" type="text" value="${esc(LB.msg)}" style="flex:1;min-width:160px;width:auto"></div>
    <p class="defnote">กด <b>เขียน</b> ด้านบน สถานีจะเรียก log_step สี่ครั้ง แล้วคนวิเคราะห์จะเปิดไฟล์อ่านกลับ</p>`);
-  api.A.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; LB[b.dataset.k] = b.dataset.v; LB.file = null; labCard(api); api.side(labSide(api)); };
+  api.A.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; LB[b.dataset.k] = b.dataset.v; LB.file = null; labCard(api); api.side(labSide(api)); paneSet(api, 'code', labCode(), 9); paneHi(api, 'code', b.dataset.k === 'tz' ? 11 : b.dataset.k === 'mode' ? 15 : b.dataset.k === 'how' ? 19 : 21); };
   api.A.onchange = e => { if (e.target.id !== NS + '-lm') return; LB.msg = e.target.value.slice(0, 60); LB.file = null; api.side(labSide(api)); };
 }
 function labSide(api) {
@@ -480,7 +489,7 @@ function labSide(api) {
 }
 async function labGo(api) {
   G.cu++; const res = labWrite(); LB.file = null; api.side(labSide(api));
-  paneTitle(api, 'code', 'log_step.py'); paneSet(api, 'code', codeLines());
+  paneTitle(api, 'code', 'log_step.py'); paneSet(api, 'code', labCode());
   paneTitle(api, 'out', 'datalog_ตัวอย่าง.csv'); paneSet(api, 'out', []);
   tvSet(ROWCOLS, [], 'อ่านไฟล์กลับ (แสดง 8 จาก 14 ช่อง)'); tvDraw(api);
   // replay the four calls
@@ -495,8 +504,8 @@ async function labGo(api) {
   // the analyst opens the file
   hl(api, ['mes']); paneHi(api, 'code', -1); api.chip(...CH, 'คนวิเคราะห์เปิดไฟล์อ่านกลับ');
   const rows = res.file.slice(res.file[0] === FIELDS.join(',') ? 1 : 0).map(csvRead);
-  tvSet(ROWCOLS, rows.map(r => [r[0].length > 20 ? shortTs(r[0]) : r[0], r[1], r[6], r[7], r[8], r[11], r[12], r[13] + (r.length > 14 ? ' | ' + r.slice(14).join(' | ') : '')]), 'อ่านไฟล์กลับ (แสดง 8 จาก 14 ช่อง)');
-  TV.rows.forEach(r => { r.o = 0; }); tvDraw(api);
+  tvSet(ROWCOLS, rows.map(r => [r[0].length > 20 ? shortTs(r[0]) : r[0], r[1], r[6], r[7], r[8], r[11], r[12], r[13]]), 'อ่านไฟล์กลับ (แสดง 8 จาก 14 ช่อง)');
+  TV.rows.forEach((r, i) => { r.o = 0; if (rows[i].length !== FIELDS.length) r.cls = 'badrow'; }); tvDraw(api);
   await tvMove(api, TV.rows.map((r, i) => ({y: i, o: 1})), 900);
   LB.file = res; api.side(labSide(api));
   const ck = labCheck(res), bad = ck.filter(c => !c.ok).length;
@@ -609,7 +618,7 @@ TDX.add({
         'datalog จึงเป็นหลักฐาน และห้ามแก้ด้วยมือเอง']}
   ],
   draw(api) {
-    I = api.iso(24, 86, 58);
+    I = api.iso(22, 100, 52);
     let s = sceneSVG();
     s += paneSVG('out', 10, 318, 352, 284, 'ผลที่จอ', 18, 12.5);
     s += paneSVG('code', 372, 10, 658, 296, 'log_step.py');
@@ -650,13 +659,17 @@ TDX.add({
       G.cu++; api.A.onclick = api.A.oninput = api.A.onchange = null; api.chip(null); AM.net = false;
       const tl = api.q(`#${NS}-tl`); if (tl) tl.innerHTML = '';
       LB.file = null; hl(api, []);
-      paneTitle(api, 'code', 'log_step.py'); paneSet(api, 'code', codeLines(), 9);
+      paneTitle(api, 'code', 'log_step.py'); paneSet(api, 'code', labCode(), 9);
       paneTitle(api, 'out', 'datalog_ตัวอย่าง.csv'); paneSet(api, 'out', [{t: '(ยังไม่มีไฟล์)', k: 'c'}]);
       tvSet(ROWCOLS, [], 'อ่านไฟล์กลับ (แสดง 8 จาก 14 ช่อง)'); tvDraw(api);
       labCard(api); api.side(labSide(api));
       api.cardB('ผลตรวจไฟล์', '', '<p class="defnote" style="margin-top:14px">กด เขียน เพื่อให้สถานีเขียนไฟล์ แล้วคนวิเคราะห์จะตรวจให้</p>');
     },
-    async go(api) { await labGo(api); }
+    async go(api) {
+      await labGo(api);
+      const c = G.cu;   // keep the server LEDs and the window glow moving while the learner reads the result
+      fire((async () => { for (let n = 0; n < 40 && c === G.cu && api.q(`#${NS}-tbl`); n++) { let last = 0; await api.tween(1600, (e, k) => { frame(api, (k - last) * 1600); last = k; }); } })());
+    }
   }
 });
 }

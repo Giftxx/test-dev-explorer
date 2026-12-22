@@ -59,11 +59,12 @@ function xmlLines(R, sn) {
   const L = [`<testsuite name="pytest" errors="0" failures="${R.nf}"`, `           skipped="${R.ns}" tests="${R.run.length}" ...>`, '  <properties>', `    <property name="serial" value="${sn}"/>`, '  </properties>'];
   R.run.slice(0, 5).forEach(i => {
     const cls = i.id === 'test_burnin' ? 'test_rails' : 'test_rails';
-    if (i.res === 'F') L.push(`  <testcase classname="${cls}" name="${i.id}">`, `    <failure message="AssertionError: ${i.r}=${i.v} V ...">`);
-    else L.push(`  <testcase classname="${cls}" name="${i.id}"${i.res === 's' ? '>' : '/>'}`);
+    L.push(`  <testcase classname="${cls}"`);
+    if (i.res === 'F') L.push(`            name="${i.id}">`, `    <failure message="AssertionError: ${i.r}=${i.v} V ...">`);
+    else L.push(`            name="${i.id}"${i.res === 's' ? '>' : '/>'}`);
     if (i.res === 's') L.push('    <skipped .../>');
   });
-  return L.slice(0, 15);
+  return L.slice(0, 19);
 }
 
 /* ---------- scene state ---------- */
@@ -129,8 +130,8 @@ function frame(api, dt) {
   if (scanOn) { const s = Math.sin(ph * 2.4) * 16; bm.setAttribute('points', `${f1(SCN[0])},${f1(SCN[1])} ${f1(LBL[0] - 22 + s)},${f1(LBL[1] - 4)} ${f1(LBL[0] + 22 + s)},${f1(LBL[1] + 6)}`); }
   if (view === 'param') api.qa('.x2-ptk').forEach((d, i) => { const p = api.q('#x2pa' + i), Lp = p.getTotalLength(), q = p.getPointAtLength(((ph * .5 + i * .17) % 1) * Lp); d.setAttribute('cx', f1(q.x)); d.setAttribute('cy', f1(q.y)); });
   if (view === 'mark') api.qa('.x2-mtk').forEach((d, i) => {
-    const k = (ph * .35 + i * .2) % 1, y0 = 204 + i * 32, x = 620 + k * 300, pass = sel[i];
-    const y = x < 760 ? y0 + (276 - y0) * ((x - 620) / 140) : 276; d.setAttribute('cx', f1(pass || x < 760 ? x : 760)); d.setAttribute('cy', f1(y)); d.style.opacity = pass ? 1 : (x < 760 ? 1 : 0);
+    const k = (ph * .35 + i * .2) % 1, y0 = 206 + i * 32, x = 614 + k * 290, pass = sel[i];
+    const y = x < 760 ? y0 + (292 - y0) * ((x - 614) / 146) : 292; d.setAttribute('cx', f1(x)); d.setAttribute('cy', f1(y)); d.style.opacity = pass ? 1 : (x < 700 ? 1 : 0);
   });
   if (view === 'conf') api.qa('.x2-ctk').forEach((d, i) => { const p = api.q('#x2ca' + i), Lp = p.getTotalLength(), q = p.getPointAtLength(((ph * .45 + i * .3) % 1) * Lp); d.setAttribute('cx', f1(q.x)); d.setAttribute('cy', f1(q.y)); });
   if (view === 'xml' && tokOn) { tok = (tok + dt * .0004) % 4; api.q('#x2tok').setAttribute('cx', f1(566 + tok * 116)); api.qa('.x2-fb').forEach((b, i) => b.classList.toggle('on', Math.floor(tok) === i)); }
@@ -224,13 +225,13 @@ async function labGo(api) {
 }
 
 /* ---------- cues ---------- */
-const chipR = (a, t, c) => a.chip(520, 182, t, c);
+const chipR = (a, t, c) => a.chip(660, 172, t, c);
 const PAGE_OUT = [{t: '..F.s', c: 'r'}, {t: 'E   AssertionError: P3V3=3.48 V', c: 'r'}, {t: 'E   assert 0.18000000000000016 <= (3.3 * 0.05)', c: 'r'}, {t: 'SKIPPED [1] test_rails.py:20: ตัวอย่าง: ข้ามในรอบสั้น', c: 'd'}, {t: 'FAILED test_rails.py::test_rail[P3V3-3.3-0.05]', c: 'r'}, {t: '1 failed, 3 passed, 1 skipped in 0.01s', c: 'r'}];
 const CUE = [
-  [a => { setView(a, 'param'); setLine(a, 7); chipR(a, 'parametrize: ฟังก์ชันเดียว รันครั้งละแถว'); a.log(['test_rail', '1 ฟังก์ชัน', '4 แถว = 4 เทสต์']); },
+  [a => { setView(a, 'param'); setLine(a, 7); chipR(a, 'parametrize: ฟังก์ชันเดียว รันครั้งละแถว'); a.log(['test_rail', '1 ฟังก์ชัน', '4 แถว = 4 เทสต์']); tPush(a, '# ฟังก์ชัน test_rail หนึ่งตัว ได้ 4 เทสต์ ตามแถวใน RAILS', 'p'); },
    a => { setLine(a, 4, 5); hl(a, 'param'); chipR(a, 'แต่ละแถวคือ rail, nominal, tol'); },
-   a => { setLine(a, 10); chipR(a, 'ผ่านเมื่อ |v − nominal| ≤ nominal × tol'); a.log(['P0V8', '|0.812 − 0.8| = 0.012 ≤ 0.024', a.res('PASS', 'ok')]); },
-   a => { a.log(['P3V3', '|3.48 − 3.3| = 0.180 > 0.165', a.res('FAIL', 'bad')], 'bad'); chipR(a, 'P3V3: 3.3 × 0.05 = 0.165 แต่คลาด 0.18', 'bad'); a.q('#x2pr2').classList.add('pulse'); },
+   a => { setLine(a, 10); chipR(a, 'ผ่านเมื่อ |v − nominal| ≤ nominal × tol'); a.log(['P0V8', '|0.812 − 0.8| = 0.012 ≤ 0.024', a.res('PASS', 'ok')]); tPush(a, '# P0V8: |0.812 - 0.80| = 0.012 <= 0.80 * 0.03 = 0.024  ผ่าน', 'g'); },
+   a => { a.log(['P3V3', '|3.48 − 3.3| = 0.180 > 0.165', a.res('FAIL', 'bad')], 'bad'); chipR(a, 'P3V3: 3.3 × 0.05 = 0.165 แต่คลาด 0.18', 'bad'); a.q('#x2pr2').classList.add('pulse'); tPush(a, '# P3V3: |3.48 - 3.30| = 0.180 >  3.30 * 0.05 = 0.165  fail', 'r'); },
    a => { fire(tType(a, 'pytest -q test_rails.py -m smoke', [{t: '..F.', c: 'r'}, {t: 'FAILED test_rails.py::test_rail[P3V3-3.3-0.05]', c: 'r'}])); chipR(a, 'ชื่อเทสต์มีค่าใน [ ] รู้ทันทีว่ารางไหน fail'); },
    a => { setLine(a, 4, 5); chipR(a, 'เพิ่มรางใหม่ = เพิ่มแถว ไม่ต้องก๊อปฟังก์ชัน', 'may'); a.log(['เพิ่มราง', 'เพิ่มแถวใน RAILS', 'ไม่แก้ฟังก์ชัน']); },
    a => { pm.volts = true; cardParam(a); chipR(a, 'tol เป็นสัดส่วน ไม่ใช่โวลต์ เขียนหน่วยกำกับไว้', 'bad'); }],
@@ -244,7 +245,7 @@ const CUE = [
   [a => { setView(a, 'conf'); setFile(a, 'conftest.py', CONF); setLine(a, 0); hl(a, 'conf'); chipR(a, 'conftest.py: fixture กลางของทั้งโฟลเดอร์'); a.log(['conftest.py', 'test_rails / fans / ports', 'ใช้ได้ไม่ต้อง import']); },
    a => { setLine(a, 2, 3); scanOn = true; hl(a, 'lbl'); chipR(a, 'pytest_addoption เพิ่มตัวเลือก --serial'); fire(a.sleep(2400).then(() => { scanOn = false; })); },
    a => { setLine(a, 4); fire(tType(a, 'pytest   # ไม่ใส่ --serial', [{t: '# dut ได้ serial = SN-DEMO-001 (ค่าเริ่มต้น)', c: 'd'}])); chipR(a, 'ไม่ใส่ --serial ใช้ค่าเริ่มต้น SN-DEMO-001', 'may'); },
-   a => { setLine(a, 5, 8); setConn(a, true); hl(a, 'cab'); confCount(a, 'session'); tPush(a, 'connect SN-DEMO-042', 'd'); a.log(['dut', 'scope="session"', 'connect 1 ครั้ง']); chipR(a, 'scope session: ต่อคอนโซลครั้งเดียวทั้งรอบ'); },
+   a => { setLine(a, 5, 8); setConn(a, true); hl(a, 'cab'); confCount(a, 'session'); fire(tType(a, 'pytest -s --serial SN-DEMO-042', [{t: 'connect SN-DEMO-042', c: 'd'}])); a.log(['dut', 'scope="session"', 'connect 1 ครั้ง']); chipR(a, 'scope session: ต่อคอนโซลครั้งเดียวทั้งรอบ'); },
    a => { setLine(a, 9, 10); fire(a.sleep(1800).then(() => { setConn(a, false); tPush(a, 'disconnect SN-DEMO-042', 'd'); })); chipR(a, 'yield ส่งเลขเครื่องให้เทสต์ หลังจบทุกเทสต์จึง disconnect'); },
    a => { setLine(a, 11, 12, 13); hl(a, 'code'); chipR(a, 'autouse: ใส่เลขเครื่องลงรายงานทุกรอบเอง'); a.log(['log_serial', 'record_testsuite_property', 'serial ระดับรอบ']); },
    a => { cf = {scope: 'session', sn: 'SN-DEMO-042', keep: true}; cardConf(a); chipR(a, 'session เก็บค่าที่เทสต์แก้: เทสต์ถัดไปได้ค่าที่ถูกแก้', 'bad'); }],
@@ -277,7 +278,7 @@ TDX.add({
 #scene .nm,#scene .sb{paint-order:stroke;stroke:var(--pan);stroke-width:4px;stroke-linejoin:round}
 #scene .sb{font:600 12.5px var(--sans);fill:var(--ink)}
 #scene .x2-view{transition:opacity .35s}
-#scene .x2-lbl{fill:#fbfbf7;stroke:#888;stroke-width:.6}#scene .x2-bar{fill:#111}#scene #x2sn{font:700 8.5px var(--mono);fill:#111}
+#scene .x2-lbl{fill:#fbfbf7;stroke:#888;stroke-width:.6}#scene .x2-bar{fill:#111}#scene #x2sn{display:none}
 #scene #x2beam{fill:#ff3030;opacity:0}
 #scene .x2-scn{fill:#2b2f33;stroke:#000;stroke-width:.8}#scene .x2-scnw{fill:#f2c230}
 #scene #x2cab{fill:none;stroke:#7fc4ea;stroke-width:4;stroke-linecap:round}
@@ -377,28 +378,25 @@ TDX.add({
     const ch = CM.n * CM.lh + 34;
     s += `<polygon class="x2-hl" id="x2h-code" points="${CM.x - 4},${CM.y - 4} ${CM.x + CM.w + 4},${CM.y - 4} ${CM.x + CM.w + 4},${CM.y + ch + 4} ${CM.x - 4},${CM.y + ch + 4}"/>`;
     // station: 1U switch, label, scanner, console cable, station PC
-    I = api.iso(15, 598, 64);
+    I = api.iso(12, 591, 30);
     const {cbox, fy, top, P} = I;
-    let b = cbox(0, 0, 0, 14, 5, 1.1, '#3b4046');
-    for (let i = 0; i < 8; i++) { const x0 = 3.2 + i * 1.25; b += fy(5, x0, x0 + 1.0, .25, .8, '" style="fill:#9aa1a8;stroke:#222;stroke-width:.4'); const [lx, ly] = P(x0 + .5, 5, .93); b += `<circle class="x2-pled" cx="${f1(lx)}" cy="${f1(ly)}" r="1.6"/>`; }
-    b += fy(5, .5, 1.3, .3, .8, '" style="fill:#e6e6e6;stroke:#222;stroke-width:.4');
-    { const [x, y] = P(1.9, 5, .55); b += `<circle class="x2-led" id="x2led" cx="${f1(x)}" cy="${f1(y)}" r="3"/>`; }
-    // barcode label on top
-    b += top(1.1, 5.5, 9.5, 1.4, 3.4, 'x2-lbl');
-    for (let i = 0; i < 18; i++) { const x0 = 5.8 + i * .2, w = i % 3 === 0 ? .1 : .05; b += top(1.1, x0, x0 + w, 1.7, 2.7, 'x2-bar'); }
-    { const [x, y] = P(7.6, 3.15, 1.1); LBL = P(7.6, 2.2, 1.1); b += `<text id="x2sn" x="${f1(x)}" y="${f1(y)}" text-anchor="middle"></text>`; }
-    b += I.text(7, 0, 1.1, 'สวิตช์ที่ทดสอบ (ตัวอย่าง)', 'sb', -8);
-    // scanner (flat drawing)
-    SCN = [892, 44];
-    b += `<polygon id="x2beam" points=""/><g transform="translate(892,24)"><path class="x2-scn" d="M0,20 L22,4 Q30,0 36,6 L44,16 Q46,22 40,24 L26,30 L34,58 Q35,64 28,64 L22,64 Q18,64 17,58 L10,34 Z"/><rect class="x2-scnw" x="26" y="16" width="10" height="4" rx="1" transform="rotate(-30 31 18)"/></g>`;
-    b += `<text class="sb" x="930" y="104" text-anchor="middle">เครื่องสแกน</text>`;
-    // station PC
-    b += `<g class="x2-st"><rect class="o" x="930" y="118" width="96" height="58" rx="4"/><rect class="s" x="936" y="124" width="84" height="40" rx="2"/><text x="942" y="140">station-03</text><text x="942" y="156" id="x2stp">pytest</text></g>`;
-    { const [x, y] = P(.9, 5, .55); b += `<path id="x2cab" d="M${f1(x)},${f1(y)} C${f1(x - 10)},${f1(y + 50)} 820,186 932,160"/>`; }
-    for (let i = 0; i < 6; i++) b += `<circle class="x2-cd" r="3.2"/>`;
-    b += `<g class="x2-badge" transform="translate(520,140)"><rect width="190" height="26" rx="5"/><text id="x2snb" x="12" y="18"></text></g>`;
-    b += `<polygon class="x2-hl" id="x2h-lbl" points="${pts4(P(5.2, 1.1, 1.1), P(9.8, 1.1, 1.1), P(9.8, 3.7, 1.1), P(5.2, 3.7, 1.1))}"/>`;
-    b += `<polygon class="x2-hl" id="x2h-cab" points="560,120 1030,120 1030,182 560,182"/>`;
+    let b = cbox(0, 0, 0, 12, 3, 1.1, '#3b4046');
+    for (let i = 0; i < 8; i++) { const x0 = 2.6 + i * 1.1; b += fy(3, x0, x0 + .85, .25, .8, '" style="fill:#9aa1a8;stroke:#222;stroke-width:.4'); const [lx, ly] = P(x0 + .42, 3, .95); b += `<circle class="x2-pled" cx="${f1(lx)}" cy="${f1(ly)}" r="1.4"/>`; }
+    b += fy(3, .4, 1.1, .3, .8, '" style="fill:#e6e6e6;stroke:#222;stroke-width:.4');
+    { const [x, y] = P(1.7, 3, .55); b += `<circle class="x2-led" id="x2led" cx="${f1(x)}" cy="${f1(y)}" r="2.6"/>`; }
+    b += top(1.1, 4, 9, .5, 2.5, 'x2-lbl');
+    for (let i = 0; i < 20; i++) { const x0 = 4.3 + i * .2, w = i % 3 === 0 ? .1 : .05; b += top(1.1, x0, x0 + w, .7, 1.6, 'x2-bar'); }
+    { const [x, y] = P(6.5, 2.15, 1.1); LBL = P(6.5, 1.2, 1.1); b += `<text id="x2sn" x="${f1(x)}" y="${f1(y + 2)}" text-anchor="middle"></text>`; }
+    b += `<text class="sb" x="640" y="150" text-anchor="middle">สวิตช์ที่ทดสอบ (ตัวอย่าง)</text>`;
+    SCN = [776, 30];
+    b += `<polygon id="x2beam" points=""/><g transform="translate(818,8) scale(-1,1)"><path class="x2-scn" d="M0,20 L22,4 Q30,0 36,6 L44,16 Q46,22 40,24 L26,30 L34,58 Q35,64 28,64 L22,64 Q18,64 17,58 L10,34 Z"/><rect class="x2-scnw" x="26" y="16" width="10" height="4" rx="1" transform="rotate(-30 31 18)"/></g>`;
+    b += `<text class="sb" x="800" y="92" text-anchor="middle">เครื่องสแกน</text>`;
+    b += `<g class="x2-st"><rect class="o" x="904" y="20" width="122" height="64" rx="4"/><rect class="s" x="910" y="26" width="110" height="44" rx="2"/><text x="918" y="44">station-03</text><text x="918" y="60" id="x2stp">pytest</text></g>`;
+    { const [x, y] = P(.75, 3, .55); b += `<path id="x2cab" d="M${f1(x)},${f1(y)} C${f1(x - 6)},${f1(y + 40)} 860,140 906,74"/>`; }
+    for (let i = 0; i < 6; i++) b += `<circle class="x2-cd" r="3"/>`;
+    b += `<g class="x2-badge" transform="translate(852,102)"><rect width="176" height="26" rx="5"/><text id="x2snb" x="10" y="18"></text></g>`;
+    b += `<polygon class="x2-hl" id="x2h-lbl" points="${pts4(P(3.8, .3, 1.1), P(9.2, .3, 1.1), P(9.2, 2.7, 1.1), P(3.8, 2.7, 1.1))}"/>`;
+    b += `<polygon class="x2-hl" id="x2h-cab" points="548,4 1032,4 1032,134 548,134"/>`;
     s += b;
     // views y 200..370 at x 520..1030
     let v = '';
@@ -409,11 +407,10 @@ TDX.add({
     // mark
     v += `<g id="x2vmark" class="x2-view" style="opacity:0">`;
     for (let i = 0; i < 5; i++) { const y = 194 + i * 32; v += `<g class="x2-mp smoke" id="x2mp${i}"><rect x="524" y="${y}" width="86" height="24" rx="12"/><text class="t" x="567" y="${y + 17}">smoke</text></g>`; }
-    v += `<text class="x2-t s" x="524" y="372">${['rail[P0V8]', ''].join('')}</text>`;
-    v += `<polygon class="x2-fun" points="700,200 820,200 778,262 778,296 742,296 742,262"/><text class="x2-t m" x="760" y="222" text-anchor="middle" id="x2mexp"></text>`;
+        v += `<text class="x2-t m" x="760" y="206" text-anchor="middle" id="x2mexp"></text><polygon class="x2-fun" points="700,214 820,214 778,270 778,310 742,310 742,270"/>`;
     for (let i = 0; i < 5; i++) v += `<circle class="x2-mtk" r="4"/>`;
-    v += `<text class="x2-t" x="850" y="272" id="x2mres" style="fill:var(--g)"></text><text class="x2-t s" x="850" y="292">ตัวที่ไม่ตรงป้ายถูกกันไว้</text>`;
-    v += `<text class="x2-t s" x="700" y="340">ป้ายต้องลงทะเบียนใน pytest.ini</text>`;
+    v += `<text class="x2-t" x="850" y="286" id="x2mres" style="fill:var(--g)"></text><text class="x2-t s" x="850" y="306">ตัวที่ไม่ตรงป้ายถูกกันไว้</text>`;
+    v += `<text class="x2-t s" x="700" y="346">ป้ายต้องลงทะเบียนใน pytest.ini</text>`;
     v += `<polygon class="x2-hl" id="x2h-mark" points="518,188 1032,188 1032,356 518,356"/></g>`;
     // conf
     v += `<g id="x2vconf" class="x2-view" style="opacity:0"><rect class="x2-box" x="522" y="196" width="506" height="170" rx="10"/><text class="x2-t" x="536" y="216">tests/</text>`;
