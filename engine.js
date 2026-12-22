@@ -288,11 +288,13 @@ function zoom(k) {
   document.body.appendChild(d);
 }
 const teachLines = () => S.mode === 'lab' ? (L.lab.say || []) : (L.steps[S.step].say || [L.steps[S.step].p]);
+let TEACH_SHUT = localStorage.getItem('tdx:teachshut') === '1';
 function renderTeach() {
   const lines = teachLines(), first = S.mode === 'step' && !S.done.length && !playing;
-  $('#teach').innerHTML = `<div class="th"><b>${S.mode === 'lab' ? 'ลองเอง: ทำแบบนี้' : `ครูอธิบาย ขั้นที่ ${S.step + 1}`}</b><button class="vbtn" id="vbtn" aria-pressed="${V.on}"></button></div>
+  $('#teach').innerHTML = `<div class="th"><b>${S.mode === 'lab' ? 'ลองเอง: ทำแบบนี้' : `ครูอธิบาย ขั้นที่ ${S.step + 1}`}</b><span class="thr"><button class="vbtn" id="vbtn" aria-pressed="${V.on}"></button><button class="vbtn" id="tfold" aria-expanded="${!TEACH_SHUT}">${TEACH_SHUT ? 'แสดงคำอธิบาย' : 'ซ่อนคำอธิบาย'}</button></span></div>
     <div class="tb"><ol>${lines.map(t => `<li>${md(t)}</li>`).join('')}</ol>${realHTML()}</div>
     ${first ? `<p class="howto">เรียนบทนี้ยังไง: กด <b>PLAY</b> แล้วฟังครูอธิบายไปพร้อมกับดูภาพ จากนั้นลองเล่นการ์ดด้านล่าง แล้วตอบคำถามท้ายขั้นทางด้านขวา</p>` : ''}`;
+  $('#teach').classList.toggle('shut', TEACH_SHUT);
   renderVoiceBtn();
 }
 function renderVoiceBtn() {
@@ -419,6 +421,7 @@ $('#les').addEventListener('click', e => {
 $('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goStep(+b.dataset.k); });
 $('#teach').addEventListener('click', e => {
   const ph = e.target.closest('.ph'); if (ph) { zoom(+ph.dataset.k); return; }
+  if (e.target.closest('#tfold')) { TEACH_SHUT = !TEACH_SHUT; localStorage.setItem('tdx:teachshut', TEACH_SHUT ? '1' : '0'); renderTeach(); return; }
   if (!e.target.closest('#vbtn')) return;
   V.on = !V.on; localStorage.setItem('tdx:voice', V.on ? '1' : '0'); if (!V.on) hush(); renderVoiceBtn();
 });

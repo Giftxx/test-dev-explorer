@@ -205,6 +205,8 @@ sup{font-size:.6em}
 .teach ol{margin:0;padding:0 0 0 22px;display:grid;gap:6px}
 .teach li{font-size:16.5px;line-height:1.7;padding:2px 6px;border-radius:4px;transition:background .25s}
 .teach li.now{background:var(--ysoft);color:var(--yink)}
+.teach .thr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.teach.shut .tb,.teach.shut .howto{display:none}.teach.shut .th{margin-bottom:0}.teach.shut{padding-top:10px;padding-bottom:10px}
 .teach .howto{margin:12px 0 0;font-size:14px;color:var(--ink2)}
 
 .teach .tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
