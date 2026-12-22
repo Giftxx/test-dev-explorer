@@ -399,7 +399,16 @@ function renderNav() {
 }
 
 /* ---------- events ---------- */
-$('#navbtn').addEventListener('click', () => { document.body.classList.toggle('navopen'); renderNav(); });
+const NAVW = matchMedia('(min-width:1261px)');
+const syncNavBtn = () => $('#navbtn').setAttribute('aria-expanded', String(NAVW.matches ? !document.body.classList.contains('navhide') : document.body.classList.contains('navopen')));
+if (localStorage.getItem('tdx:navhide') === '1') document.body.classList.add('navhide');
+syncNavBtn();
+NAVW.addEventListener('change', syncNavBtn);
+$('#navbtn').addEventListener('click', () => {
+  if (NAVW.matches) { const h = document.body.classList.toggle('navhide'); localStorage.setItem('tdx:navhide', h ? '1' : '0'); if (!h) renderNav(); }
+  else { document.body.classList.toggle('navopen'); renderNav(); }
+  syncNavBtn();
+});
 $('#navshade').addEventListener('click', () => document.body.classList.remove('navopen'));
 $('#find').addEventListener('input', renderNav);
 $('#les').addEventListener('click', e => {

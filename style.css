@@ -171,7 +171,9 @@ code,.c{font:500 .92em var(--mono);background:var(--bsoft);color:var(--blue);pad
 .result b.bad{color:var(--r)}.result b.may{color:var(--yink)}.result b.ok{color:var(--g)}
 .sample{font-size:13px;color:var(--ink2)}
 [hidden]{display:none!important}
-@media(max-width:1260px){.app{grid-template-columns:minmax(0,1fr) 330px}.nav{display:none}}
+body.navhide .app{grid-template-columns:minmax(0,1fr) 340px}body.navhide .nav{display:none}
+.navbtn[aria-expanded=true]{background:var(--soft)}
+@media(max-width:1260px){.app,body.navhide .app{grid-template-columns:minmax(0,1fr) 330px}.nav{display:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.lower{grid-template-columns:minmax(0,1fr)}.top .note{display:none}}
 @media(max-width:760px){.stage{overflow-x:auto}#scene{width:780px;max-width:none}.stage .cap{position:sticky;left:0;display:inline-block;margin:0 0 8px 8px}}
 @media(max-width:560px){.steps button span{display:none}.steps{min-width:0}.steps button{justify-content:center}.play{padding:0 14px}.brand span{display:none}.seg button{padding:0 10px}}
@@ -185,7 +187,7 @@ sup{font-size:.6em}
 .les>li.stg:first-child{border-top:0;margin-top:0}
 .les>li.stg b{display:block;font:600 14px/1.35 var(--sans);color:var(--blue)}
 .les>li.stg small{display:block;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
-.navbtn{display:none;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--pan);font:500 15px var(--sans);color:inherit;cursor:pointer}
+.navbtn{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--pan);font:500 15px var(--sans);color:inherit;cursor:pointer}
 .navshade{display:none}
 @media(max-width:1260px){
   .navbtn{display:flex}
