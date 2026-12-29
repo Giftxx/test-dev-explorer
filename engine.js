@@ -422,6 +422,10 @@ $('#navbtn').addEventListener('click', () => {
   else { document.body.classList.toggle('navopen'); renderNav(); }
   syncNavBtn();
 });
+const syncZoom = () => { const z = document.body.classList.contains('zoomscene'); $('#zbtn').setAttribute('aria-pressed', String(z)); $('#zbtn').textContent = z ? 'ย่อให้เห็นทั้งภาพ' : 'ขยายภาพเพื่ออ่านป้าย'; };
+if (localStorage.getItem('tdx:zoom') === '1') document.body.classList.add('zoomscene');
+syncZoom();
+$('#zbtn').addEventListener('click', () => { const z = document.body.classList.toggle('zoomscene'); localStorage.setItem('tdx:zoom', z ? '1' : '0'); syncZoom(); $('.stage').scrollTo({left: 0}); });
 $('#navshade').addEventListener('click', () => document.body.classList.remove('navopen'));
 $('#find').addEventListener('input', renderNav);
 $('#les').addEventListener('click', e => {

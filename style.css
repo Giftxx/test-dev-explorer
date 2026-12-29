@@ -176,8 +176,16 @@ body.navhide .app{grid-template-columns:minmax(0,1fr) 340px}body.navhide .nav{di
 .navbtn[aria-expanded=true]{background:var(--soft)}
 @media(max-width:1260px){.app,body.navhide .app{grid-template-columns:minmax(0,1fr) 330px}.nav{display:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.lower{grid-template-columns:minmax(0,1fr)}.top .note{display:none}}
-@media(max-width:760px){.stage{overflow-x:auto}#scene{width:780px;max-width:none}.stage .cap{position:sticky;left:0;display:inline-block;margin:0 0 8px 8px}}
-@media(max-width:560px){.steps button span{display:none}.steps{min-width:0}.steps button{justify-content:center}.play{padding:0 14px}.brand span{display:none}.seg button{padding:0 10px}}
+/* phones: the whole board fits the screen; one tap enlarges it to a size where the labels read, and it then scrolls sideways */
+.zbtn{display:none}
+@media(max-width:760px){
+.head{padding:10px 14px;gap:10px}.head .t{min-width:0}.head h1{font-size:20px}
+.zbtn{display:block;position:sticky;left:0;width:100%;min-height:44px;border:0;border-top:1px solid var(--line2);background:var(--pan);color:var(--blue);font:600 14px var(--sans);cursor:pointer}
+.zbtn[aria-pressed=true]{background:var(--bsoft)}
+body.zoomscene .stage{overflow-x:auto}body.zoomscene #scene{width:780px;max-width:none}
+body.zoomscene .stage .cap{position:sticky;left:0;display:inline-block;margin:0 0 8px 8px}
+}
+@media(max-width:560px){.bar{gap:6px}.bar .ib{width:44px}.bar .spd{width:66px;padding:0 6px}.bar .cnt{display:none}.bar .spd{margin-left:auto}.teach .th{flex-wrap:wrap}.teach .th b{white-space:nowrap}.teach .thr{justify-content:flex-start}.steps button span{display:none}.steps{min-width:0}.steps button{justify-content:center}.play{padding:0 14px}.brand span{display:none}.seg button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .nextl{display:block;padding:12px 14px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600}
 .nextl:hover{background:var(--bsoft)}
