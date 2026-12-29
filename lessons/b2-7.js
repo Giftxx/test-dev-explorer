@@ -85,10 +85,10 @@ function rpCode() {
 function rpSecret() {
   let b = `<rect class="x7-bad" x="${RP.x + 14}" y="${RP.y + 36}" width="${RP.w - 28}" height="30" rx="4"/>` + tx(RP.x + 24, RP.y + 56, "cli.connect(h, password='1234')", 'x7-code r');
   b += `<line class="x7-strike" id="x7strike" x1="${RP.x + 20}" y1="${RP.y + 52}" x2="${RP.x + 20}" y2="${RP.y + 52}"/>`;
-  b += `<g id="x7push" opacity=".25"><rect class="x7-git" x="${RP.x + 180}" y="${RP.y + 80}" width="120" height="30" rx="6"/>` + tx(RP.x + 240, RP.y + 100, 'git push', 'x7-code', 'text-anchor="middle"') + '</g>';
+  b += `<g id="x7push" opacity=".7"><rect class="x7-git" x="${RP.x + 180}" y="${RP.y + 80}" width="120" height="30" rx="6"/>` + tx(RP.x + 240, RP.y + 100, 'git push', 'x7-code', 'text-anchor="middle"') + '</g>';
   for (let i = 0; i < 5; i++) { const cx = RP.x + 70 + i * 90; b += `<g class="x7-man" id="x7man${i}" opacity="0"><circle cx="${cx}" cy="${RP.y + 136}" r="10"/><path d="M${cx - 14} ${RP.y + 162} q14 -18 28 0"/></g>`; }
   b += tx(RP.x + 16, RP.y + 190, 'ทุกคนที่เปิด repo เห็นรหัส และลบออกจากประวัติได้ยาก', 'x7-n r');
-  b += `<g id="x7good" opacity=".25"><rect class="x7-okb" x="${RP.x + 14}" y="${RP.y + 204}" width="${RP.w - 28}" height="44" rx="4"/>` + tx(RP.x + 24, RP.y + 222, 'ใช้กุญแจแทนรหัส ถ้าจำเป็นต้องมีรหัส', 'x7-b') + tx(RP.x + 24, RP.y + 241, 'ให้อ่านจากตัวแปรหรือไฟล์ที่ไม่ขึ้น git', 'x7-b') + '</g>';
+  b += `<g id="x7good" opacity=".7"><rect class="x7-okb" x="${RP.x + 14}" y="${RP.y + 204}" width="${RP.w - 28}" height="44" rx="4"/>` + tx(RP.x + 24, RP.y + 222, 'ใช้กุญแจแทนรหัส ถ้าจำเป็นต้องมีรหัส', 'x7-b') + tx(RP.x + 24, RP.y + 241, 'ให้อ่านจากตัวแปรหรือไฟล์ที่ไม่ขึ้น git', 'x7-b') + '</g>';
   return win('ห้ามเขียนรหัสผ่านในโค้ด', b);
 }
 const RPS = [rpExit, rpSync, rpCode, rpSecret];

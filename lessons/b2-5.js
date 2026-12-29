@@ -425,7 +425,7 @@ TDX.add({
 #scene .x5-hl{fill:none;stroke:var(--y);stroke-width:3;opacity:0;transition:opacity .25s}#scene .x5-hl.on{opacity:1}
 #scene .x5-dpan{fill:var(--soft);stroke:var(--line)}
 #scene .x5-dt{font:600 12.5px var(--sans);fill:var(--ink2)}#scene .x5-dtb{font:600 13.5px var(--sans);fill:var(--ink)}
-#scene .x5-part{opacity:.35;transition:opacity .3s}#scene .x5-part.on{opacity:1}
+#scene .x5-part{opacity:.7;transition:opacity .3s}#scene .x5-part.on{opacity:1}
 #scene .x5-box{fill:var(--pan);stroke:var(--line);stroke-width:1.6}
 #scene .x5-mono{font:600 13px var(--mono);fill:var(--ink)}
 #scene .x5-tbg{fill:var(--pan);stroke:var(--line)}#scene .x5-tbar{fill:var(--blue);opacity:.75}#scene .x5-tbar.bad{fill:var(--r)}

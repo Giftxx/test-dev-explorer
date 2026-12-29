@@ -368,7 +368,7 @@ TDX.add({
 #scene .x15-file{fill:#fbfbf6;stroke:#9aa0a6;stroke-width:1}#scene .x15-ft{font:700 12.5px var(--mono);fill:#333!important}
 #scene .x15-fl{font:600 12px var(--mono);fill:#555!important;white-space:pre}#scene .x15-fl.m{font-weight:500;fill:#222!important}
 #scene .x15-fl.r{fill:#c62828!important}#scene .x15-fl.g{fill:#1d7a45!important}#scene .x15-fl.b{fill:#2440c4!important}#scene .x15-fl.y{fill:#8a6200!important}
-#scene .x15-var rect{fill:var(--soft);stroke:var(--line)}#scene .x15-var text{font:500 12.5px var(--mono);opacity:.25}#scene .x15-var text.k{font-weight:700;fill:var(--blue)!important}
+#scene .x15-var rect{fill:var(--soft);stroke:var(--line)}#scene .x15-var text{font:500 12.5px var(--mono);opacity:.7}#scene .x15-var text.k{font-weight:700;fill:var(--blue)!important}
 #scene .x15-var.on text{opacity:1}#scene .x15-var.on.hot rect{fill:var(--rsoft);stroke:var(--r)}
 #scene .x15-tn rect{fill:var(--pan);stroke:var(--line);stroke-width:1.4}#scene .x15-tn text{font:600 13px var(--sans)}#scene .x15-tn text.s{font:500 12px var(--sans);fill:var(--ink2)!important}
 #scene .x15-tn.q rect{fill:var(--ysoft);stroke:var(--y)}#scene .x15-tn.on rect{stroke:var(--blue);stroke-width:3;fill:var(--bsoft)}

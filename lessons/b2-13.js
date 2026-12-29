@@ -522,13 +522,13 @@ TDX.add({
 #scene .x13-zl{font:700 13px var(--sans)}#scene .x13-ze{font:500 11.5px var(--mono);fill:var(--ink2)!important}
 #scene .x13-fr rect{fill:var(--pan);stroke:var(--line)}#scene .x13-fr text{font:600 11.5px var(--mono)}
 #scene .x13-fr.mod rect{stroke:var(--r);fill:var(--rsoft)}#scene .x13-fr.un rect{stroke-dasharray:3 2}#scene .x13-fr.un text{fill:var(--ink2)!important}
-#scene .x13-fr.ig{opacity:.4}#scene .x13-fr.ig text{text-decoration:line-through}#scene .x13-fr.stg rect{stroke:#d39a12;fill:var(--ysoft)}
+#scene .x13-fr.ig{opacity:.65}#scene .x13-fr.ig text{text-decoration:line-through}#scene .x13-fr.stg rect{stroke:#d39a12;fill:var(--ysoft)}
 #scene .x13-fr.rm text{font-size:10.5px}#scene .x13-more{font:500 11.5px var(--sans);fill:var(--ink2)!important}
-#scene .x13-paper{fill:#fbfbf6;stroke:#7a7f85;stroke-width:.8}#scene g.mod .x13-paper{stroke:var(--r);stroke-width:1.6}#scene g.ig{opacity:.35}#scene g.un .x13-paper{stroke-dasharray:2 2}
+#scene .x13-paper{fill:#fbfbf6;stroke:#7a7f85;stroke-width:.8}#scene g.mod .x13-paper{stroke:var(--r);stroke-width:1.6}#scene g.ig{opacity:.65}#scene g.un .x13-paper{stroke-dasharray:2 2}
 #scene .x13-zh{fill:none;stroke:var(--y);stroke-width:3;opacity:0;transition:opacity .25s}#scene .x13-zh.on{opacity:1}
 #scene .x13-cmd{font:700 12.5px var(--mono)}#scene .x13-cmdl{stroke:var(--ink2);stroke-width:1.6;fill:none}
 #scene #x13pull{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:6 5}#scene #x13pullg text{font:600 12.5px var(--sans);fill:var(--blue)!important}
-#scene #x13pullg{opacity:.45}#scene #x13pullg.on{opacity:1}
+#scene #x13pullg{opacity:.7}#scene #x13pullg.on{opacity:1}
 #scene .x13-led{fill:#36d46f}#scene .x13-scr{fill:#1d2328}#scene .x13-scrt{font:600 6px var(--mono);fill:#7fd39a!important}
 .fin{display:grid;gap:8px;padding:12px 16px 0}.fin label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:4px}
 .fin input{height:44px;border:1px solid var(--line);background:var(--soft);padding:0 10px;font:500 15px var(--mono);color:var(--ink)}

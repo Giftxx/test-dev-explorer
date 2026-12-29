@@ -562,7 +562,7 @@ TDX.add({
 #scene .x3-tn.opt rect{stroke-dasharray:5 4}
 #scene .x3-tn text{font:600 12.5px var(--mono);fill:var(--ink2)}
 #scene .x3-tn.on rect{fill:var(--ysoft);stroke:var(--y);stroke-width:2.4}#scene .x3-tn.on text{fill:var(--ink)}
-#scene .x3-tn.skip{opacity:.38}
+#scene .x3-tn.skip{opacity:.7}
 #scene .x3-te{stroke:var(--ink2);stroke-width:1.4;opacity:.6}
 #scene #x3wdot{fill:var(--y);stroke:#7a5200}
 #scene .x3-dt{font:600 12.5px var(--sans);fill:var(--ink2)}#scene .x3-dtb{font:600 13px var(--sans);fill:var(--ink)}

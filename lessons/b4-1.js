@@ -381,7 +381,7 @@ TDX.add({
     t += `<text class="x1-it s" x="572" y="240">เก็บ test_*.py หรือ *_test.py</text>`;
     t += `<line x1="772" y1="150" x2="800" y2="150" style="stroke:var(--ink2);stroke-width:2"/><path d="M794,145 L802,150 L794,155" style="fill:none;stroke:var(--ink2);stroke-width:2"/>`;
     t += `<rect x="806" y="60" width="220" height="190" rx="8" style="fill:var(--bsoft);stroke:var(--blue);stroke-width:1.4"/><text class="x1-it" x="820" y="84">ข้างในไฟล์</text>`;
-    t += `<g id="x1gm" style="opacity:.35;transition:opacity .4s">${[['def test_p3v3():', 1, 0], ['def helper():', 0, 0], ['class TestFan:', 1, 0], ['def test_rpm(self):', 1, 1]].map(([f, ok, ind], i) => `<text class="x1-fn ${ok ? 'b' : 'x'}" x="${820 + ind * 18}" y="${114 + i * 30}">${f}</text><text class="${ok ? 'x1-ok' : 'x1-no'}" x="1014" y="${114 + i * 30}" text-anchor="end">${ok ? '✓' : '✗'}</text>`).join('')}</g>`;
+    t += `<g id="x1gm" style="opacity:.7;transition:opacity .4s">${[['def test_p3v3():', 1, 0], ['def helper():', 0, 0], ['class TestFan:', 1, 0], ['def test_rpm(self):', 1, 1]].map(([f, ok, ind], i) => `<text class="x1-fn ${ok ? 'b' : 'x'}" x="${820 + ind * 18}" y="${114 + i * 30}">${f}</text><text class="${ok ? 'x1-ok' : 'x1-no'}" x="1014" y="${114 + i * 30}" text-anchor="end">${ok ? '✓' : '✗'}</text>`).join('')}</g>`;
     t += `<text class="x1-it r" x="820" y="236">class ห้ามมี __init__</text>`;
     t += `<polygon class="x1-hl" id="x1h-tree" points="550,54 1032,54 1032,256 550,256"/><polygon class="x1-hl" id="x1h-init" points="812,186 1022,186 1022,246 812,246"/>`;
     t += `<text class="x1-it s" x="556" y="290">pytest ไล่หาเองทั้งโฟลเดอร์ รวมโฟลเดอร์ย่อย</text></g>`;
@@ -432,7 +432,7 @@ TDX.add({
   },
   before(api, k) {
     reset(api);
-    if (k === 0) { setView(api, 'tree'); api.q('#x1fm').style.opacity = 0; api.q('#x1gm').style.opacity = .35; }
+    if (k === 0) { setView(api, 'tree'); api.q('#x1fm').style.opacity = 0; api.q('#x1gm').style.opacity = .7; }
     if (k === 2) setView(api, 'flow');
     if (k === 3) setView(api, 'sym');
     api.cardB(['ไฟล์และชื่อที่ pytest เห็น', 'ผลของแต่ละเกณฑ์', 'ลำดับของ fixture', 'อ่านผล'][k], 'ตัวอย่าง', api.logTable([['ชื่อ', 'ชื่อ', 'ผล'], ['ราง', 'เกณฑ์', 'ผล'], ['ช่วง', 'โค้ด', 'ผล'], ['ส่วน', 'ค่า', 'ความหมาย']][k], 'กด PLAY แล้วดูทีละขั้น'));

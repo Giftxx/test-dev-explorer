@@ -60,7 +60,7 @@ function loWires() {
   s += `<rect class="x9-wl" x="${bx}" y="${by}" width="380" height="200" rx="6"/>` + tx(bx + 16, by + 26, 'ปุ่ม Run แตก = VI รันไม่ได้', 'x9-b');
   s += `<g id="x9run"><path class="x9-runok" d="M${bx + 24} ${by + 44} l34 18 -34 18z"/></g><g id="x9runb" opacity="0"><path class="x9-runbad" d="M${bx + 24} ${by + 44} l14 7 -4 6 6 4 -16 1z M${bx + 42} ${by + 56} l16 6 -34 18 6 -12 6 2z"/></g>`;
   s += tx(bx + 76, by + 68, 'คลิกปุ่มนี้เพื่อเปิด Error List', 'x9-m');
-  s += `<rect class="x9-el" id="x9el" x="${bx + 16}" y="${by + 96}" width="348" height="86" rx="4" opacity=".25"/>` + `<g id="x9elt" opacity=".25">${tx(bx + 28, by + 120, 'Error List', 'x9-b')}${tx(bx + 28, by + 144, 'ดับเบิลคลิกรายการ แล้วไปที่จุดผิด', 'x9-m')}${tx(bx + 28, by + 166, 'แก้สายขาดก่อนรัน', 'x9-m')}</g>`;
+  s += `<rect class="x9-el" id="x9el" x="${bx + 16}" y="${by + 96}" width="348" height="86" rx="4" opacity=".7"/>` + `<g id="x9elt" opacity=".7">${tx(bx + 28, by + 120, 'Error List', 'x9-b')}${tx(bx + 28, by + 144, 'ดับเบิลคลิกรายการ แล้วไปที่จุดผิด', 'x9-m')}${tx(bx + 28, by + 166, 'แก้สายขาดก่อนรัน', 'x9-m')}</g>`;
   return s;
 }
 const DN = {A: [LO.x + 40, LO.y + 50], B: [LO.x + 40, LO.y + 140], C: [LO.x + 250, LO.y + 95], D: [LO.x + 440, LO.y + 95]};
@@ -164,7 +164,7 @@ function maps(api, on) { api.qa('.x9-map').forEach(e => e.setAttribute('opacity'
 async function wireDots(api, ms) { await api.tween(ms, (e, k) => { for (let i = 0; i < 5; i++) { const d = api.q('#x9wd' + i); if (d) d.setAttribute('cx', (LO.x + 24 + ((k * 3 + i * .17) % 1) * 276).toFixed(1)); } }); }
 function broken(api, on) {
   api.q('#x9runb')?.setAttribute('opacity', on ? 1 : 0); api.q('#x9run')?.setAttribute('opacity', on ? 0 : 1);
-  api.q('#x9el')?.setAttribute('opacity', on ? 1 : .25); api.q('#x9elt')?.setAttribute('opacity', on ? 1 : .25);
+  api.q('#x9el')?.setAttribute('opacity', on ? 1 : .7); api.q('#x9elt')?.setAttribute('opacity', on ? 1 : .7);
   api.q('#x9brk')?.setAttribute('opacity', on ? 1 : 0); api.q('#x9wlo')?.setAttribute('opacity', on ? 0 : 1);
   api.q('#x9runtb')?.setAttribute('class', on ? 'x9-runbad' : 'x9-runok');
 }
@@ -210,7 +210,7 @@ let ec = {at: -1, warn: false, handler: true};
 async function ecRun(api) {
   const tok = ++eTok, d = api.q('#x9ed');
   for (let k = 0; k < 5; k++) { api.q('#x9e' + k)?.classList.remove('fire', 'skip', 'bad', 'warn'); const s = api.q('#x9es' + k); if (s) s.textContent = ''; if (k < 4) api.q('#x9ew' + k)?.classList.remove('bad'); }
-  api.q('#x9e4')?.setAttribute('opacity', ec.handler ? 1 : .25);
+  api.q('#x9e4')?.setAttribute('opacity', ec.handler ? 1 : .7);
   setCl(api, null);
   let err = false;
   for (let k = 0; k < 5; k++) {

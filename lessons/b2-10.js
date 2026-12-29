@@ -126,8 +126,8 @@ function spNan() {
   let b = tx(SP.x + 12, SP.y + 46, 'ถ้า v เป็น nan (อ่านค่าไม่ได้)', 'x10-h r');
   b += `<rect class="x10-cd" x="${SP.x + 12}" y="${SP.y + 60}" width="250" height="30" rx="4"/>` + tx(SP.x + 22, SP.y + 80, 'low <= v <= high', 'x10-cw');
   b += `<rect class="x10-cd" x="${SP.x + 12}" y="${SP.y + 110}" width="250" height="30" rx="4"/>` + tx(SP.x + 22, SP.y + 130, 'not (v < low or v > high)', 'x10-cw');
-  b += `<g id="x10nr0" opacity=".25"><rect class="x10-pl ok" x="${SP.x + 276}" y="${SP.y + 62}" width="70" height="26" rx="4"/>${tx(SP.x + 311, SP.y + 80, 'FAIL', 'x10-plt', 'text-anchor="middle"')}${tx(SP.x + 354, SP.y + 80, 'ถูก', 'x10-b g')}</g>`;
-  b += `<g id="x10nr1" opacity=".25"><rect class="x10-pl bad" x="${SP.x + 276}" y="${SP.y + 112}" width="70" height="26" rx="4"/>${tx(SP.x + 311, SP.y + 130, 'PASS', 'x10-plt', 'text-anchor="middle"')}${tx(SP.x + 354, SP.y + 130, 'ผิด!', 'x10-b r')}</g>`;
+  b += `<g id="x10nr0" opacity=".7"><rect class="x10-pl ok" x="${SP.x + 276}" y="${SP.y + 62}" width="70" height="26" rx="4"/>${tx(SP.x + 311, SP.y + 80, 'FAIL', 'x10-plt', 'text-anchor="middle"')}${tx(SP.x + 354, SP.y + 80, 'ถูก', 'x10-b g')}</g>`;
+  b += `<g id="x10nr1" opacity=".7"><rect class="x10-pl bad" x="${SP.x + 276}" y="${SP.y + 112}" width="70" height="26" rx="4"/>${tx(SP.x + 311, SP.y + 130, 'PASS', 'x10-plt', 'text-anchor="middle"')}${tx(SP.x + 354, SP.y + 130, 'ผิด!', 'x10-b r')}</g>`;
   b += tx(SP.x + 12, SP.y + 172, 'เขียนแบบ "ผ่านเมื่ออยู่ในช่วง"', 'x10-b') + tx(SP.x + 12, SP.y + 194, 'ค่า nan จะตกเป็น FAIL เอง', 'x10-b');
   return win(SP, 'nan กับการเขียนเงื่อนไข', b);
 }
@@ -244,7 +244,7 @@ function cardJudge(api) {
   api.A.oninput = e => { if (e.target.id !== 'x10v') return; jd.v = e.target.value; const pos = e.target.selectionStart; cardJudge(api); const el = document.getElementById('x10v'); el.focus(); el.setSelectionRange(pos, pos); nanSync(api); };
   api.A.onclick = e => { const b = e.target.closest('[data-f]'); if (b) jd.form = b.dataset.f; else if (e.target.closest('#x10nan')) jd.v = 'nan'; else return; cardJudge(api); nanSync(api); };
 }
-function nanSync(api) { const isn = jd.v.trim().toLowerCase() === 'nan'; meas = isn ? NaN : (parseFloat(jd.v) || 0); api.q('#x10nr0')?.setAttribute('opacity', isn ? 1 : .25); api.q('#x10nr1')?.setAttribute('opacity', isn ? 1 : .25); }
+function nanSync(api) { const isn = jd.v.trim().toLowerCase() === 'nan'; meas = isn ? NaN : (parseFloat(jd.v) || 0); api.q('#x10nr0')?.setAttribute('opacity', isn ? 1 : .7); api.q('#x10nr1')?.setAttribute('opacity', isn ? 1 : .7); }
 function cardBand(api) {
   const r = bandSync(api);
   api.cardA('เกณฑ์ = spec หด guard band', 'spec 3.15 ถึง 3.45 V (ตัวอย่าง)', `<label class="sl">guard band ข้างละ <input id="x10g" type="range" min="0" max="0.06" step="0.005" value="${gb.g}"> <b>${gb.g.toFixed(3)} V</b></label>
