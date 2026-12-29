@@ -430,6 +430,10 @@ $('#navbtn').addEventListener('click', () => {
 const syncZoom = () => { const z = document.body.classList.contains('zoomscene'); $('#zbtn').setAttribute('aria-pressed', String(z)); $('#zbtn').textContent = z ? 'ย่อให้เห็นทั้งภาพ' : 'ขยายภาพเพื่ออ่านป้าย'; };
 if (localStorage.getItem('tdx:zoom') === '1') document.body.classList.add('zoomscene');
 syncZoom();
+const syncBig = () => { const z = document.body.classList.contains('bigscene'); $('#bbtn').setAttribute('aria-pressed', String(z)); $('#bbtn').textContent = z ? 'กลับมาแสดงแผงข้าง' : 'ขยายภาพให้ใหญ่'; };
+if (localStorage.getItem('tdx:big') === '1') document.body.classList.add('bigscene');
+syncBig();
+$('#bbtn').addEventListener('click', () => { const z = document.body.classList.toggle('bigscene'); localStorage.setItem('tdx:big', z ? '1' : '0'); syncBig(); });
 $('#zbtn').addEventListener('click', () => { const z = document.body.classList.toggle('zoomscene'); localStorage.setItem('tdx:zoom', z ? '1' : '0'); syncZoom(); $('.stage').scrollTo({left: 0}); });
 $('#navshade').addEventListener('click', () => document.body.classList.remove('navopen'));
 $('#find').addEventListener('input', renderNav);

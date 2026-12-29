@@ -247,3 +247,8 @@ sup{font-size:.6em}
 /* desktop: keep the board from pushing the teacher's text below the fold on shorter screens */
 @media(min-width:901px){#scene{width:min(100%,calc(max(330px,100vh - 490px)*var(--ar,1.7)));margin:0 auto}.head{padding-top:10px;padding-bottom:10px}}
 @media(min-width:901px){.bar .steps{order:1;flex:1 1 0;min-width:0}.bar .spd{order:2}.bar .steps button:not(.on){flex:0 0 auto}.bar .steps button:not(.on) span{display:none}.bar .steps button.on{flex:1 1 0}.bar .steps button.on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .cnt{display:none}}
+/* big-board mode (desktop): hides both side panels so the board gets the whole width and small labels become readable */
+.bbtn{display:none}
+@media(min-width:901px){.bbtn{display:inline-block}
+body.bigscene .app{grid-template-columns:minmax(0,1fr)}body.bigscene .nav,body.bigscene .side{display:none}
+body.bigscene #scene{width:min(100%,calc((100vh - 250px)*var(--ar,1.7)))}}
