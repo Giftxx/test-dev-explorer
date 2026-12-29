@@ -208,7 +208,7 @@ sup{font-size:.6em}
 .teach{padding:16px 20px 18px;border-left:4px solid var(--y)}
 .teach .th{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .teach .th b{font:600 15px var(--sans);color:var(--blue)}
-.vbtn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--pan);font:500 14px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.vbtn{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--pan);font:500 14px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
 .vbtn[aria-pressed=true]{background:var(--bsoft);border-color:var(--blue);color:var(--blue)}
 .vbtn:disabled{opacity:.6;cursor:default}
 .teach ol{margin:0;padding:0 0 0 22px;display:grid;gap:6px}

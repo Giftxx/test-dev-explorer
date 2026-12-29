@@ -456,6 +456,10 @@ addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.closest('button,[role=button]')) { e.preventDefault(); $('#play').click(); }
   if (S.mode === 'step' && e.key === 'ArrowRight' && S.step < L.steps.length - 1) goStep(S.step + 1);
   if (S.mode === 'step' && e.key === 'ArrowLeft' && S.step > 0) goStep(S.step - 1);
+  if (e.key === ']' || e.key === '[') {
+    const i = ORDER.indexOf(L.id), pool = e.key === ']' ? ORDER.slice(i + 1) : ORDER.slice(0, i).reverse();
+    const t = pool.find(id => READY.includes(id)); if (t) location.hash = t;
+  }
 });
 addEventListener('hashchange', () => open(location.hash.slice(1)));
 window.claude?.hot?.snapshot?.(() => ({id: L?.id}));
