@@ -183,7 +183,7 @@ function readout(api, extra = '') {
   if (m.clip) warn.push('<b>เส้นล้นจอ</b> สโคปจึงวัด Vpp ไม่ได้');
   if (S.view === 'cal' && S.comp && S.probeX === 10) warn.push(`โพรบชดเชย${S.comp > 0 ? 'เกินจนมุมพุ่ง' : 'ขาดจนมุมมน'} ขอบและแอมพลิจูดจึงเพี้ยน`);
   const ring = S.view === 'ring' && m.ring ? `<div>ขอบสั่น</div><div>${m.ring.f ? `${fHz(m.ring.f)} <small>คาบ ${fT(1 / m.ring.f)}</small>` : 'มองไม่เห็นการสั่น'}</div><div>พุ่งเกิน</div><div>${(m.ring.os * 100).toFixed(0)}%</div>` : '';
-  api.cardB('MEASURE', 'คำนวณจากเส้นบนจอ', `<div class="x9-ro"><div>จุดที่วัด</div><div>${V.n}</div>
+  api.cardB('วัดค่า', 'คำนวณจากเส้นบนจอ', `<div class="x9-ro"><div>จุดที่วัด</div><div>${V.n}</div>
     <div>${S.view === 'rip' ? 'Vpp' : 'Max'}</div><div><b>${fV(S.view === 'rip' ? m.pp : m.mx)}</b></div>${ring}
     <div>ย่านความถี่รวม</div><div>${fHz(bwSys())} <small>${S.probeX === 1 ? 'ถูกโพรบ 1x จำกัดไว้' : S.bwl ? 'เปิด BW limit' : 'ตามสโคป'}</small></div></div>
     ${warn.length ? `<p class="defnote x9-warn">${warn.join('<br>')}</p>` : ''}${extra}`);
@@ -660,7 +660,7 @@ TDX.add({
       CT++; PM++; api.chip(null); hl(api, null); hideDots(api); ring(api, null); api.q('#x9-spk').style.opacity = 0; api.q('#x9-cpb').style.opacity = 0;
       Object.assign(LB, {pt: 'cap', g: 'long', px: 10, cpl: 'DC', bwl: false, ans: null, last: null, R: [.022, .030, .038, .044, .058, .066][Math.floor(Math.random() * 6)]});
       S.dead = false; S.seed = 3; labApply(); probeTo(api, 'cap', 'post', 'long', 0); paint(api);
-      api.cardB('MEASURE', 'ค่าจริงซ่อนไว้', '<p class="defnote" style="margin-top:14px">ยังไม่ได้วัด ตั้งค่าแล้วกดวัด ripple</p>');
+      api.cardB('วัดค่า', 'ค่าจริงซ่อนไว้', '<p class="defnote" style="margin-top:14px">ยังไม่ได้วัด ตั้งค่าแล้วกดวัด ripple</p>');
       labCard(api); api.side(labSide(api));
     },
     async go(api) {

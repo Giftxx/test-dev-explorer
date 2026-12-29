@@ -177,7 +177,7 @@ const lessons = {}, AUD = {};
 /* ---------- lesson loading ---------- */
 function open(id) {
   if (!READY.includes(id)) id = READY[0];
-  want = id;
+  want = id; try { localStorage.setItem('tdx:last', id); } catch (e) {}
   if (!lessons[id]) {
     $('#where').textContent = 'กำลังโหลดบทเรียน…';
     const a = document.createElement('script'); a.src = `audio/${id}/map.js`; a.onerror = () => a.remove(); document.head.appendChild(a);
@@ -263,6 +263,7 @@ async function teach(lines, r) {
   const voice = canSpeak(), at = S.mode === 'lab' ? 'lab' : S.step;
   for (let i = 0; i < lines.length; i++) {
     if (r !== run) throw 'stop';
+    if (i >= TEACH_SHOW && !MORE.open) openMore();
     items().forEach((e, j) => e.classList.toggle('now', j === i));
     try { L.cue?.(api, at, i); } catch (e) { console.error(e); }
     if (voice) await speakOne(lines[i], r);
@@ -289,11 +290,21 @@ function zoom(k) {
 }
 const teachLines = () => S.mode === 'lab' ? (L.lab.say || []) : (L.steps[S.step].say || [L.steps[S.step].p]);
 let TEACH_SHUT = localStorage.getItem('tdx:teachshut') === '1';
+// The teacher's script is long: show the first sentences, keep the rest one tap away (it opens by itself when the voice reaches it).
+const TEACH_SHOW = 4;
+let MORE = {key: '', open: false};
+function openMore() {
+  MORE.open = true;
+  const ol = document.querySelector('#teach ol'), b = $('#trest');
+  ol?.classList.remove('fold'); b?.remove();
+}
 function renderTeach() {
   const lines = teachLines(), first = S.mode === 'step' && !S.done.length && !playing;
+  const key = `${L.id}:${S.mode}:${S.step}`; if (MORE.key !== key) MORE = {key, open: false};
+  const fold = !MORE.open && lines.length > TEACH_SHOW + 1, hidden = lines.length - TEACH_SHOW;
   $('#teach').innerHTML = `<div class="th"><b>${S.mode === 'lab' ? 'ลองเอง: ทำแบบนี้' : `ครูอธิบาย ขั้นที่ ${S.step + 1}`}</b><span class="thr"><button class="vbtn" id="vbtn" aria-pressed="${V.on}"></button><button class="vbtn" id="tfold" aria-expanded="${!TEACH_SHUT}">${TEACH_SHUT ? 'แสดงคำอธิบาย' : 'ซ่อนคำอธิบาย'}</button></span></div>
-    <div class="tb"><ol>${lines.map(t => `<li>${md(t)}</li>`).join('')}</ol>${realHTML()}</div>
-    ${first ? `<p class="howto">เรียนบทนี้ยังไง: กด <b>PLAY</b> แล้วฟังครูอธิบายไปพร้อมกับดูภาพ จากนั้นลองเล่นการ์ดด้านล่าง แล้วตอบคำถามท้ายขั้นทางด้านขวา</p>` : ''}`;
+    ${first ? `<p class="howto">เรียนบทนี้ยังไง: กด <b>PLAY</b> แล้วฟังครูอธิบายไปพร้อมกับดูภาพ จากนั้นลองเล่นการ์ดด้านล่าง แล้วตอบคำถามท้ายขั้นทางด้านขวา</p>` : ''}
+    <div class="tb"><div class="tx"><ol class="${fold ? 'fold' : ''}">${lines.map((t, i) => `<li${i >= TEACH_SHOW ? ' class="more"' : ''}>${md(t)}</li>`).join('')}</ol>${fold ? `<button class="vbtn" id="trest" aria-expanded="false">อ่านต่ออีก ${hidden} ข้อ</button>` : ''}</div>${realHTML()}</div>`;
   $('#teach').classList.toggle('shut', TEACH_SHUT);
   renderVoiceBtn();
 }
@@ -421,6 +432,7 @@ $('#les').addEventListener('click', e => {
 $('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goStep(+b.dataset.k); });
 $('#teach').addEventListener('click', e => {
   const ph = e.target.closest('.ph'); if (ph) { zoom(+ph.dataset.k); return; }
+  if (e.target.closest('#trest')) { openMore(); return; }
   if (e.target.closest('#tfold')) { TEACH_SHUT = !TEACH_SHUT; localStorage.setItem('tdx:teachshut', TEACH_SHUT ? '1' : '0'); renderTeach(); return; }
   if (!e.target.closest('#vbtn')) return;
   V.on = !V.on; localStorage.setItem('tdx:voice', V.on ? '1' : '0'); if (!V.on) hush(); renderVoiceBtn();
@@ -443,6 +455,6 @@ addEventListener('keydown', e => {
 });
 addEventListener('hashchange', () => open(location.hash.slice(1)));
 window.claude?.hot?.snapshot?.(() => ({id: L?.id}));
-const boot = d => open((d && d.id) || location.hash.slice(1) || READY[0]);
+const boot = d => open((d && d.id) || location.hash.slice(1) || localStorage.getItem('tdx:last') || READY[0]);
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }

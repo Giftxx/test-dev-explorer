@@ -199,7 +199,7 @@ function readout(api, note = '') {
   if (S.sig.type === 'sq' && S.comp && S.probeX === 10) warn.push(`โพรบชดเชย${S.comp > 0 ? 'เกินจนมุมพุ่ง' : 'ขาดจนมุมมน'} ทำให้<b>ค่า Vpp และขอบสัญญาณเพี้ยน</b>`);
   if (S.cpl === 'AC') warn.push('ตอนนี้เปิด AC coupling อยู่ <b>ค่า Max จึงไม่ใช่ระดับจริงเมื่อเทียบกับ GND</b>');
   if (ts !== 'ok') warn.push(ts === 'roll' ? 'trigger หาจุดไม่เจอ เส้นจึงวิ่ง' : 'trigger กำลังรอ เพราะยังหาจุดไม่เจอ');
-  api.cardB('MEASURE', 'คำนวณจากเส้นบนจอ', `<div class="x6-ro">
+  api.cardB('วัดค่า', 'คำนวณจากเส้นบนจอ', `<div class="x6-ro">
     <div>Max</div><div>${fV(m.mx)}</div>
     <div>Vpp</div><div>${fV(m.pp)} <small>= ${m.pp != null ? (m.pp / vdiv()).toFixed(2) : '--'} ช่อง × ${lblV(vdiv())}</small></div>
     <div>Freq</div><div>${m.f ? `${fF(m.f)} <small>คาบ ${fT(1 / m.f)} = ${(1 / m.f / tdiv()).toFixed(2)} ช่อง × ${lblT(tdiv())}</small>` : '-- <small>ต้องเห็นอย่างน้อยหนึ่งรอบเต็มจึงจะวัดได้</small>'}</div>
