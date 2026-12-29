@@ -198,11 +198,11 @@ function open(id) {
   let st = $('#lesson-css'); if (!st) { st = document.createElement('style'); st.id = 'lesson-css'; document.head.appendChild(st); }
   st.textContent = L.css || '';
   const [w, h] = L.view || [1040, 610];
-  const svg = $('#scene'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.style.aspectRatio = `${w}/${h}`;
+  const svg = $('#scene'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.style.aspectRatio = `${w}/${h}`; svg.style.setProperty('--ar', w / h);
   svg.setAttribute('aria-label', L.alt || L.title);
   svg.innerHTML = L.draw(api) + '<g id="chip" opacity="0"><rect rx="5" height="28"/><text y="19"></text></g>';
   $('#seg').hidden = !L.lab;
-  if (L.lab) $('#mLab').textContent = L.lab.name;
+  if (L.lab) $('#mLab').textContent = 'ลองเอง';
   setModeUI();
   L.init?.(api);
   renderNav(); goStep(0, false);
@@ -302,7 +302,7 @@ function renderTeach() {
   const lines = teachLines(), first = S.mode === 'step' && !S.done.length && !playing;
   const key = `${L.id}:${S.mode}:${S.step}`; if (MORE.key !== key) MORE = {key, open: false};
   const fold = !MORE.open && lines.length > TEACH_SHOW + 1, hidden = lines.length - TEACH_SHOW;
-  $('#teach').innerHTML = `<div class="th"><b>${S.mode === 'lab' ? 'ลองเอง: ทำแบบนี้' : `ครูอธิบาย ขั้นที่ ${S.step + 1}`}</b><span class="thr"><button class="vbtn" id="vbtn" aria-pressed="${V.on}"></button><button class="vbtn" id="tfold" aria-expanded="${!TEACH_SHUT}">${TEACH_SHUT ? 'แสดงคำอธิบาย' : 'ซ่อนคำอธิบาย'}</button></span></div>
+  $('#teach').innerHTML = `<div class="th"><b>${S.mode === 'lab' ? `ลองเอง · ${esc(L.lab.name)}` : `ครูอธิบาย ขั้นที่ ${S.step + 1}`}</b><span class="thr"><button class="vbtn" id="vbtn" aria-pressed="${V.on}"></button><button class="vbtn" id="tfold" aria-expanded="${!TEACH_SHUT}">${TEACH_SHUT ? 'แสดงคำอธิบาย' : 'ซ่อนคำอธิบาย'}</button></span></div>
     ${first ? `<p class="howto">เรียนบทนี้ยังไง: กด <b>PLAY</b> แล้วฟังครูอธิบายไปพร้อมกับดูภาพ จากนั้นลองเล่นการ์ดด้านล่าง แล้วตอบคำถามท้ายขั้นทางด้านขวา</p>` : ''}
     <div class="tb"><div class="tx"><ol class="${fold ? 'fold' : ''}">${lines.map((t, i) => `<li${i >= TEACH_SHOW ? ' class="more"' : ''}>${md(t)}</li>`).join('')}</ol>${fold ? `<button class="vbtn" id="trest" aria-expanded="false">อ่านต่ออีก ${hidden} ข้อ</button>` : ''}</div>${realHTML()}</div>`;
   $('#teach').classList.toggle('shut', TEACH_SHUT);
@@ -341,7 +341,7 @@ async function goStep(k, auto = true, chain = false) {
 }
 function renderSteps() {
   const n = L.steps.length, d = j => S.done.includes(j) && j !== S.step;
-  $('#steps').innerHTML = L.steps.map((s, k) => `<button data-k="${k}" class="${k === S.step ? 'on' : ''} ${d(k) ? 'ok' : ''}"><i>${d(k) ? '✓' : k + 1}</i><span>${esc(s.t)}</span></button>`).join('');
+  $('#steps').innerHTML = L.steps.map((s, k) => `<button data-k="${k}" title="${esc(s.t)}" aria-label="ขั้นที่ ${k + 1}: ${esc(s.t)}" class="${k === S.step ? 'on' : ''} ${d(k) ? 'ok' : ''}"><i>${d(k) ? '✓' : k + 1}</i><span>${esc(s.t)}</span></button>`).join('');
   $('#cnt').textContent = `${S.step + 1} / ${n}`;
   $('#prev').disabled = S.step === 0; $('#next').disabled = S.step === n - 1;
   $('#pnum').textContent = `${S.done.length}/${n}`; $('#pbar').style.width = S.done.length / n * 100 + '%';
@@ -355,6 +355,7 @@ function renderSide() {
   const s = L.steps[S.step], last = S.step === L.steps.length - 1, nx = nextReady();
   $('#side').innerHTML = headHTML() + `<div class="blk stepc"><h3><i>${S.step + 1}</i>${esc(s.t)}</h3><p>${md(s.p)}</p></div>
     ${s.kv?.length ? `<div class="blk"><div class="kv">${s.kv.map(([a, b]) => `<div>${esc(a)}</div><div>${md(b)}</div>`).join('')}</div></div>` : ''}
+    ${glossHTML(s)}
     ${s.mis?.length ? `<div class="blk miss"><h4>พลาดบ่อย</h4><ul>${s.mis.map(m => `<li>${md(m)}</li>`).join('')}</ul></div>` : ''}
     ${s.q ? `<div class="blk quiz"><h4>ลองตอบ</h4><q>${esc(s.q.q)}</q>${s.q.o.map((o, k) => `<button data-k="${k}"><i>${'ABCD'[k]}</i>${md(o)}</button>`).join('')}<div class="why">${md(s.q.w)}</div></div>` : ''}
     ${last && nx ? `<div class="blk"><a class="nextl" href="#${nx}">บทถัดไป: ${esc(titleOf(nx))} →</a></div>` : ''}`;
@@ -365,6 +366,8 @@ function renderSide() {
     if (k === s.q.a) $('#side .why').classList.add('show');
   });
 }
+const GLOSS = [['3V3', 'ชื่อเรียกราง 3.3 โวลต์ ตัว V ทำหน้าที่เป็นจุดทศนิยม จึงอ่านว่า "สามโวลต์สาม"']];
+const glossHTML = s => { const txt = JSON.stringify([s, L.sub]); const g = GLOSS.filter(([t]) => txt.includes(t)); return g.length ? `<div class="blk gloss"><h4>คำที่เจอในขั้นนี้</h4>${g.map(([t, d]) => `<p><b>${t}</b> ${d}</p>`).join('')}</div>` : ''; };
 const nextReady = () => ORDER.slice(ORDER.indexOf(L.id) + 1).find(id => READY.includes(id));
 
 /* ---------- lab mode ---------- */
@@ -394,13 +397,15 @@ function navItem(id, num) {
   const note = cur ? 'กำลังเรียน' : !ready ? 'ยังไม่ทำ' : done.length ? `ทำแล้ว ${done.length}/4` : 'พร้อมเรียน';
   return `<li class="${cur ? 'cur' : ready ? '' : 'dim'}"><a href="#${id}" ${cur ? 'aria-current="page"' : ''}><span class="no">${String(num).padStart(2, '0')}</span><span><b>${esc(t)}</b><small>${note}</small></span></a>${sub}</li>`;
 }
+const SHUT = new Set(JSON.parse(localStorage.getItem('tdx:shut') || '[]'));
 function renderNav() {
   const f = $('#find').value.trim().toLowerCase(), hit = id => !f || titleOf(id).toLowerCase().includes(f);
   if (S.book < 0) {
     $('#cname').textContent = 'เส้นทางเรียน'; $('#ccount').textContent = ORDER.length + ' บท';
     $('#les').innerHTML = PATH.map((st, k) => {
       const items = st.ids.filter(hit).map(id => navItem(id, ORDER.indexOf(id) + 1)).join('');
-      return items ? `<li class="stg"><b>ช่วง ${k + 1} · ${esc(st.t)}</b><small>${esc(st.w)}</small></li>${items}` : '';
+      const shut = !f && SHUT.has(k) && !(L && st.ids.includes(L.id));
+      return items ? `<li class="stg" data-g="${k}"><button aria-expanded="${!shut}"><b>ช่วง ${k + 1} · ${esc(st.t)}</b><small>${esc(st.w)}</small></button></li>${shut ? '' : items}` : '';
     }).join('');
   } else {
     const bk = BOOKS[S.book];
@@ -429,6 +434,8 @@ $('#zbtn').addEventListener('click', () => { const z = document.body.classList.t
 $('#navshade').addEventListener('click', () => document.body.classList.remove('navopen'));
 $('#find').addEventListener('input', renderNav);
 $('#les').addEventListener('click', e => {
+  const gb = e.target.closest('.stg button');
+  if (gb) { const k = +gb.parentNode.dataset.g; SHUT.has(k) ? SHUT.delete(k) : SHUT.add(k); localStorage.setItem('tdx:shut', JSON.stringify([...SHUT])); renderNav(); return; }
   const li = e.target.closest('.sub li'); if (li) { e.preventDefault(); goStep(+li.dataset.k); return; }
   if (e.target.closest('.dim a')) { e.preventDefault(); return; }
   if (e.target.closest('a')) document.body.classList.remove('navopen');

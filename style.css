@@ -192,7 +192,10 @@ body.zoomscene .stage .cap{position:sticky;left:0;display:inline-block;margin:0 
 .mes tr.bad td{background:var(--rsoft)}
 sup{font-size:.6em}
 
-.les>li.stg{padding:16px 10px 6px;border-top:1px solid var(--line);margin-top:6px}
+.les>li.stg{padding:6px 0 0;border-top:1px solid var(--line);margin-top:6px}
+.les>li.stg button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 10px 6px 26px;position:relative;cursor:pointer}
+.les>li.stg button::before{content:'';position:absolute;left:10px;top:17px;width:7px;height:7px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .15s}
+.les>li.stg button[aria-expanded=false]::before{transform:rotate(-45deg);top:19px}
 .les>li.stg:first-child{border-top:0;margin-top:0}
 .les>li.stg b{display:block;font:600 14px/1.35 var(--sans);color:var(--blue)}
 .les>li.stg small{display:block;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
@@ -226,7 +229,7 @@ sup{font-size:.6em}
 .real .ph{display:block;padding:0;border:1px solid var(--line);background:var(--soft);cursor:zoom-in;width:100%}
 .real img{display:block;width:100%;height:150px;object-fit:cover}
 .real figcaption{font-size:13.5px;line-height:1.5;margin-top:6px}
-.real figcaption small,.zoom figcaption small{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.real figcaption small,.zoom figcaption small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(8,14,30,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));cursor:zoom-out}
 .zoom figure{margin:0;max-width:min(1100px,96vw)}
 .zoom img{display:block;max-width:100%;max-height:78vh;margin:0 auto;background:#fff}
@@ -238,3 +241,9 @@ sup{font-size:.6em}
 .stage .cap:empty{display:none}
 
 @media(pointer:coarse){.vbtn{height:44px}}
+
+.gloss h4{margin:0 0 6px;font:600 13.5px var(--sans);color:var(--ink2)}.gloss p{font-size:14.5px;color:var(--ink)}.gloss b{font-family:var(--mono);color:var(--blue)}
+
+/* desktop: keep the board from pushing the teacher's text below the fold on shorter screens */
+@media(min-width:901px){#scene{width:min(100%,calc(max(330px,100vh - 490px)*var(--ar,1.7)));margin:0 auto}.head{padding-top:10px;padding-bottom:10px}}
+@media(min-width:901px){.bar .steps{order:1;flex:1 1 0;min-width:0}.bar .spd{order:2}.bar .steps button:not(.on){flex:0 0 auto}.bar .steps button:not(.on) span{display:none}.bar .steps button.on{flex:1 1 0}.bar .steps button.on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .cnt{display:none}}
